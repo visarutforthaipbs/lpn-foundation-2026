@@ -27,7 +27,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: Locale
     title: page?.meta?.title || (tx(locale, 'เกี่ยวกับเรา — LPN', 'About — LPN')),
     description:
       page?.meta?.description ||
-      (tx(locale, 'LPN คือองค์กรแนวหน้าด้านสิทธิแรงงานข้ามชาติในประเทศไทย ช่วยเหลือให้คนเข้าถึงการคุ้มครองวันนี้ และสร้างระบบที่ปลอดภัยขึ้นในวันหน้า', 'LPN is a frontline migrant-rights organisation in Thailand that helps people access protection today and builds safer systems for tomorrow.')),
+      (tx(locale, 'LPN ทำงานด้านสิทธิแรงงานข้ามชาติในประเทศไทยมาตั้งแต่ปี 2547 ช่วยคนที่มีปัญหาวันนี้ และทำงานให้ระบบปลอดภัยขึ้นในวันหน้า', 'LPN has worked on migrant workers’ rights in Thailand since 2004, helping people with problems today and working to make the system safer tomorrow.')),
   })
 }
 
@@ -44,31 +44,31 @@ export default async function AboutPage(props: { params: Promise<{ locale: Local
     { icon: ShieldCheck, title: 'ความปลอดภัยก่อนสิ่งอื่น', body: 'ช่องทางติดต่อที่ตรวจสอบแล้ว ความคาดหวังที่ตรงตามจริง และไม่บังคับให้กรอกแบบฟอร์มหรือเปิดเผยข้อมูลก่อนได้รับความช่วยเหลือ' },
     { icon: UsersThree, title: 'ผู้คนที่มีเสียงและทางเลือก', body: 'นำเสนอแรงงานในฐานะผู้มีศักยภาพและเจตจำนง เรื่องราวต้องผ่านความยินยอม และไม่ใช้ภาพความทุกข์ทรมานเป็นภาพหลักขององค์กร' },
     { icon: ClipboardText, title: 'ข้อมูลที่มีบริบท', body: 'ตัวเลขผลการทำงานระบุช่วงเวลา นิยาม และแหล่งที่มา ความสำเร็จในอดีตระบุปีอย่างชัดเจน งานวิจัยไม่ถูกนำเสนอเป็นผลลัพธ์ที่ LPN สร้าง' },
-    { icon: Translate, title: 'ภาษาท้องถิ่นคือส่วนหนึ่งของบริการ', body: 'หน้าเว็บไทยและอังกฤษสมบูรณ์ คำแนะนำสำคัญในภาษาพม่า เขมร และลาว ต้องผ่านการตรวจโดยเจ้าของภาษา' },
-    { icon: TrendUp, title: 'หนึ่งทฤษฎีการเปลี่ยนแปลงที่เชื่อมกัน', body: 'งานช่วยเหลือโดยตรง ความรู้ชุมชน และการเปลี่ยนแปลงเชิงระบบ เสริมกัน โดยไม่อ้างว่าทุกกรณีนำไปสู่การเปลี่ยนแปลงนโยบาย' },
+    { icon: Translate, title: 'ภาษาเป็นส่วนหนึ่งของการช่วยเหลือ', body: 'หน้าเว็บไทยและอังกฤษสมบูรณ์ คำแนะนำสำคัญในภาษาพม่า เขมร และลาว ต้องผ่านการตรวจโดยเจ้าของภาษา' },
+    { icon: TrendUp, title: 'งานแต่ละด้านเชื่อมกัน', body: 'การช่วยคน การให้ความรู้ และการผลักดันกติกาที่ดีขึ้น ช่วยหนุนกันและกัน แต่ไม่ใช่ทุกกรณีจะเปลี่ยนนโยบายได้ และเราไม่อ้างเช่นนั้น' },
   ], [
     { icon: ShieldCheck, title: 'Safety before everything', body: 'Verified contact routes, realistic expectations, and no form, account, or data disclosure required before someone can get help.' },
     { icon: UsersThree, title: 'People with voices and choices', body: 'Workers are shown with agency. Stories are consented, and distress imagery is not our default identity.' },
     { icon: ClipboardText, title: 'Claims with context', body: 'Outcome figures carry a period, definition, and source. Historic achievements stay clearly dated, and research is not presented as LPN-delivered outcomes.' },
-    { icon: Translate, title: 'Local language is part of service', body: 'Thai and English pages are complete, and core help instructions in Burmese, Khmer, and Lao require native-speaker review before publication.' },
-    { icon: TrendUp, title: 'One connected theory of change', body: 'Direct response, community knowledge, and system change reinforce each other — without implying every case creates policy change.' },
+    { icon: Translate, title: 'Language is part of the help', body: 'Thai and English pages are complete, and core help instructions in Burmese, Khmer, and Lao require native-speaker review before publication.' },
+    { icon: TrendUp, title: 'The work connects', body: 'Helping people, teaching rights, and pushing for better rules support each other. Not every case changes policy, and we do not claim it does.' },
   ])
 
   // Dated history — PRD: historical accomplishments remain clearly dated.
   const timeline: Milestone[] = tx(locale, [
     { from: 2004, label: '2547', kind: 'founding', title: 'ก่อตั้ง LPN', body: 'ก่อตั้งเครือข่ายส่งเสริมคุณภาพชีวิตแรงงาน (LPN) โดยปฏิมา ตั้งปรัชญากูล และสมพงค์ สระแก้ว เพื่อเรียกร้องความเป็นธรรมให้แรงงานข้ามชาติในไทย' },
     { from: 2008, label: '2551', kind: 'law', title: 'แก้กฎหมายค้ามนุษย์', body: 'หลักฐานจากการทำงานร่วมกับแรงงาน มีส่วนผลักดันการแก้ไขพระราชบัญญัติป้องกันและปราบปรามการค้ามนุษย์ เพิ่มโทษผู้กระทำผิดและนายหน้า' },
-    { from: 2014, to: 2016, label: '2557–2559', kind: 'rescue', title: 'ช่วยลูกเรือกว่า 2,000 คน', body: 'ปฏิบัติการช่วยเหลือลูกเรือประมงที่ถูกทิ้งบนเกาะในอินโดนีเซีย ร่วมกับสื่อมวลชน IOM และรัฐบาลอินโดนีเซีย — ช่วยเหลือลูกเรือกว่า 2,000 คน' },
+    { from: 2014, to: 2016, label: '2557–2559', kind: 'rescue', title: 'ช่วยลูกเรือกว่า 2,000 คน', body: 'ปฏิบัติการช่วยเหลือลูกเรือประมงที่ถูกทิ้งบนเกาะในอินโดนีเซีย ร่วมกับสื่อมวลชน IOM และรัฐบาลอินโดนีเซีย ลูกเรือกว่า 2,000 คนได้กลับบ้าน' },
     { from: 2017, label: '2560', kind: 'recognition', title: 'เสนอชื่อชิงรางวัลโนเบล', body: 'ปฏิมา ตั้งปรัชญากูล ได้รับการเสนอชื่อชิงรางวัลโนเบลสาขาสันติภาพ จากการทำงานเพื่อยุติแรงงานทาสในอุตสาหกรรมประมง' },
     { from: 2019, label: '2562', kind: 'film', title: 'สารคดี Ghost Fleet', body: 'สารคดี Ghost Fleet ออกฉาย บันทึกภารกิจช่วยเหลือลูกเรือประมงของ LPN' },
-    { from: 2026, label: 'ปัจจุบัน', kind: 'today', title: 'งานครบทุกด้าน', body: 'งานของ LPN ครอบคลุมการช่วยเหลือรายกรณี การศึกษาและเยาวชน เสียงแรงงาน งานวิจัย และการผลักดันนโยบาย — โดยมีสิทธิของแรงงานข้ามชาติเป็นศูนย์กลาง' },
+    { from: 2026, label: 'ปัจจุบัน', kind: 'today', title: 'งานครบทุกด้าน', body: 'งานของ LPN ครอบคลุมการช่วยเหลือรายกรณี การศึกษาและเยาวชน เสียงแรงงาน งานวิจัย และการผลักดันนโยบาย ทุกงานเริ่มจากสิทธิของแรงงานข้ามชาติ' },
   ], [
     { from: 2004, label: '2004', kind: 'founding', title: 'LPN is founded', body: 'The Labour Rights Promotion Network (LPN) is founded by Patima Tungpuchayakul and Sompong Srakaew to seek justice for migrant workers in Thailand.' },
     { from: 2008, label: '2008', kind: 'law', title: 'Anti-trafficking law amended', body: 'Evidence from LPN casework contributes to the amendment of Thailand’s Anti-Trafficking in Persons Act, increasing penalties for traffickers and brokers.' },
-    { from: 2014, to: 2016, label: '2014–2016', kind: 'rescue', title: '2,000+ fishers rescued', body: 'Rescue operations for fishers stranded on Indonesian islands, with journalists, IOM, and the Indonesian government — more than 2,000 fishers brought to safety.' },
+    { from: 2014, to: 2016, label: '2014–2016', kind: 'rescue', title: '2,000+ fishers rescued', body: 'Rescue operations for fishers stranded on Indonesian islands, with journalists, IOM, and the Indonesian government. More than 2,000 fishers got home.' },
     { from: 2017, label: '2017', kind: 'recognition', title: 'Nobel Peace Prize nomination', body: 'Patima Tungpuchayakul is nominated for the Nobel Peace Prize for work ending slavery in the fishing industry.' },
     { from: 2019, label: '2019', kind: 'film', title: '“Ghost Fleet” released', body: 'The documentary “Ghost Fleet” is released, recording LPN’s fisher rescue missions.' },
-    { from: 2026, label: 'Today', kind: 'today', title: 'The whole picture', body: 'LPN’s work spans direct casework, education and youth, worker voice, research, and advocacy — with migrant workers’ rights at the centre.' },
+    { from: 2026, label: 'Today', kind: 'today', title: 'The whole picture', body: 'LPN’s work covers casework, education and youth, worker voice, research, and advocacy. All of it starts from migrant workers’ rights.' },
   ])
   const historyStats = tx(locale, [
     { value: `${2026 - 2004} ปี`, label: 'ทำงานเคียงข้างแรงงานข้ามชาติ ตั้งแต่ 2547' },
@@ -84,7 +84,7 @@ export default async function AboutPage(props: { params: Promise<{ locale: Local
     {
       name: 'ปฏิมา ตั้งปรัชญากูล',
       role: 'ผู้ร่วมก่อตั้งและผู้อำนวยการ',
-      body: 'ผู้ได้รับการเสนอชื่อชิงรางวัลโนเบลสาขาสันติภาพปี 2017 นำงานช่วยเหลือและงานรณรงค์ด้านสิทธิแรงงานประมงในระดับภูมิภาค — เรื่องราวของเธอถูกถ่ายทอดในภาพยนตร์สารคดี Ghost Fleet',
+      body: 'ผู้ได้รับการเสนอชื่อชิงรางวัลโนเบลสาขาสันติภาพปี 2017 นำงานช่วยเหลือและงานรณรงค์ด้านสิทธิแรงงานประมงในระดับภูมิภาค เรื่องของเธออยู่ในภาพยนตร์สารคดี Ghost Fleet',
       media: mediaMap.patimaPortrait,
     },
     {
@@ -97,7 +97,7 @@ export default async function AboutPage(props: { params: Promise<{ locale: Local
     {
       name: 'Patima Tungpuchayakul',
       role: 'Co-founder & Director',
-      body: '2017 Nobel Peace Prize nominee. Leads LPN’s assistance work and regional advocacy for fishers’ rights — featured in the award-winning documentary film Ghost Fleet.',
+      body: '2017 Nobel Peace Prize nominee. Leads LPN’s assistance work and regional advocacy for fishers’ rights. Her work is shown in the documentary Ghost Fleet.',
       media: mediaMap.patimaPortrait,
     },
     {
@@ -165,7 +165,7 @@ export default async function AboutPage(props: { params: Promise<{ locale: Local
             {tx(locale, 'องค์กรแนวหน้าด้านสิทธิแรงงานข้ามชาติในประเทศไทย', 'A frontline migrant-rights organisation in Thailand.')}
           </h1>
           <p className="t-lede mt-8 max-w-2xl text-white/85">
-            {tx(locale, 'เราช่วยให้แรงงานและครอบครัวเข้าถึงการคุ้มครองในวันนี้ และสร้างระบบที่ปลอดภัยขึ้นในวันหน้า — ด้วยงานช่วยเหลือรายกรณีที่ไว้ใจได้ ควบคู่กับการศึกษา เสียงแรงงาน งานวิจัย และการผลักดันนโยบาย', 'We help workers and families access protection today and build safer systems for tomorrow — combining trusted, multilingual case support with education, worker voice, field research, and advocacy.')}
+            {tx(locale, 'เราช่วยแรงงานและครอบครัวเมื่อมีปัญหาวันนี้ และทำงานให้ระบบปลอดภัยขึ้นในวันหน้า ทั้งช่วยรายกรณีหลายภาษา ให้ความรู้ ฟังเสียงแรงงาน ทำวิจัย และผลักดันนโยบาย', 'We help workers and families when they have a problem today, and work to make the system safer tomorrow: casework in several languages, rights education, worker voice, field research, and advocacy.')}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href="/get-help" variant="primary">{tx(locale, 'ขอความช่วยเหลือ', 'Get help')}</ButtonLink>
@@ -178,7 +178,7 @@ export default async function AboutPage(props: { params: Promise<{ locale: Local
       <Section tone="paper"><Container>
         <SectionHeading
           eyebrow={tx(locale, 'หลักการของเรา', 'Our principles')}
-          title={tx(locale, 'ความมั่นคง ความเป็นมนุษย์ และความรับผิดชอบ', 'Steady, humane, and competent.')}
+          title={tx(locale, 'หลักที่เรายึดในการทำงาน', 'How we work.')}
         />
         <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {values.map((v) => (
@@ -201,7 +201,7 @@ export default async function AboutPage(props: { params: Promise<{ locale: Local
           tone="light"
           eyebrow={tx(locale, 'เส้นทางที่ผ่านมา', 'Our history, in context')}
           title={tx(locale, 'เหตุการณ์สำคัญระบุช่วงเวลา', 'Key moments, clearly dated.')}
-          lede={tx(locale, 'ความกล้าหาญในการช่วยเหลือกลางทะเลเป็นส่วนสำคัญของประวัติศาสตร์เรา — และเป็นเพียงส่วนหนึ่งของงานทั้งหมด', 'Courageous rescues at sea are an important part of our history — and one part of the whole.')}
+          lede={tx(locale, 'การช่วยลูกเรือกลางทะเลเป็นส่วนสำคัญของประวัติเรา แต่เป็นเพียงส่วนหนึ่งของงานทั้งหมด', 'Rescues at sea are an important part of our history, but only one part of the work.')}
         />
         <HistoryTimeline items={timeline} start={2004} end={2026} stats={historyStats} todayLabel={tx(locale, 'ปัจจุบัน', 'Today')} yearOffset={tx(locale, 543, 0)} />
         <p className="mt-8 max-w-3xl border-l border-white/25 pl-4 text-xs leading-relaxed text-white/60 italic">
@@ -256,13 +256,13 @@ export default async function AboutPage(props: { params: Promise<{ locale: Local
         <Container>
           <div className="mx-auto max-w-3xl text-center">
             <p className="eyebrow text-white/70">
-              {tx(locale, 'เครือข่ายแรงงานร่วมขับเคลื่อน', 'Worker-Led Community Networks')}
+              {tx(locale, 'เครือข่ายผู้นำแรงงาน', 'Worker-led networks')}
             </p>
             <h2 className="t-h2 mt-4 text-white">
-              {tx(locale, 'องค์กรผู้นำแรงงานที่เป็นพลังหลักในชุมชน', 'Migrant Leadership Groups Working Alongside LPN')}
+              {tx(locale, 'กลุ่มผู้นำแรงงานที่ทำงานกับ LPN', 'Migrant leaders’ groups working with LPN')}
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
-              {tx(locale, 'LPN ทำงานร่วมกับ 5 เครือข่ายผู้นำแรงงานข้ามชาติ เพื่อส่งเสริมการพึ่งพาตนเอง การเฝ้าระวัง และการช่วยเหลือซึ่งกันและกัน', 'LPN works alongside five organized migrant leadership groups to build collective voice, monitor rights, and provide community mutual aid.')}
+              {tx(locale, 'LPN ทำงานกับกลุ่มผู้นำแรงงานข้ามชาติ 5 กลุ่ม แต่ละกลุ่มดูแลคนในชุมชนของตัวเอง คอยดูว่าใครถูกละเมิดสิทธิ และช่วยกันเมื่อมีคนเดือดร้อน', 'LPN works with five migrant leaders’ groups. Each looks after its own community, watches for rights abuses, and helps when someone is in trouble.')}
             </p>
           </div>
 
@@ -301,7 +301,7 @@ export default async function AboutPage(props: { params: Promise<{ locale: Local
           tone="light"
           eyebrow={tx(locale, 'ก้าวต่อไป', 'Next step')}
           title={tx(locale, 'ต้องการความช่วยเหลือ หรืออยากสนับสนุนงานของเรา?', 'Need help, or want to support the work?')}
-          lede={tx(locale, 'สองเส้นทางมีความสำคัญเท่าเทียมกัน — เลือกเส้นทางที่ตรงกับคุณ', 'Two equally important paths — choose the one that fits you.')}
+          lede={tx(locale, 'เลือกทางที่ตรงกับคุณ', 'Pick the one that fits you.')}
         />
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/get-help" variant="primary">{tx(locale, 'ขอความช่วยเหลือ', 'Get help')}</ButtonLink>

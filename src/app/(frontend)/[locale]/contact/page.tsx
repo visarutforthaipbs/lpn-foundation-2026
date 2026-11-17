@@ -58,7 +58,7 @@ export default async function ContactPage(props: { params: Promise<{ locale: Loc
         eyebrow={tx(locale, 'ช่องทางติดต่อเรา', 'Get in touch')}
         title={tx(locale, 'ติดต่อ LPN โดยตรง', 'Contact LPN directly.')}
         lede={
-          tx(locale, 'สำหรับความช่วยเหลือเร่งด่วน โปรดติดต่อเราโดยตรงผ่านทางโทรศัพท์หรือส่งข้อความถึงเราบน Facebook สำหรับการสอบถามที่ไม่เร่งด่วน กรุณาใช้อีเมล การทำงานส่วนใหญ่ของเรา มักจะอยู่ในพื้นที่ซึ่งอาจจะทำให้ล้าช้าในการตอบกลับอยู่บ้าง', 'For urgent assistance please call us directly or message us on facebook. For less urgent inquires, please use email. We are often in the field unexpectedly and may take a few days to respond. Thank you for your understanding.')
+          tx(locale, 'สำหรับความช่วยเหลือเร่งด่วน โปรดติดต่อเราโดยตรงทางโทรศัพท์หรือส่งข้อความถึงเราใน Facebook สำหรับการสอบถามที่ไม่เร่งด่วน กรุณาใช้อีเมล ทีมเรามักลงพื้นที่ จึงอาจตอบกลับช้าไปบ้าง', 'For urgent assistance please call us directly or message us on Facebook. For less urgent enquiries, please use email. We are often in the field unexpectedly and may take a few days to respond. Thank you for your understanding.')
         }
       />
 
@@ -69,7 +69,7 @@ export default async function ContactPage(props: { params: Promise<{ locale: Loc
             eyebrow={tx(locale, 'การช่วยเหลือฉุกเฉิน', 'Emergency action')}
             title={tx(locale, 'หากต้องการขอความช่วยเหลือด่วน', 'Get help now')}
             lede={
-              tx(locale, 'แจ้งความคดี ขอความช่วยเหลือ ขอข้อมูลกฎหมายแรงงาน หรือขั้นตอนการลงทะเบียนของทางราชการ ติดต่อโดยตรง เราพูดภาษาไทย เขมร ลาว และพม่า', 'To report a case, request assistance, get information on labor laws or government registration process, get in touch directly. We speak Thai, Khmer, Lao & Burmese.')
+              tx(locale, 'แจ้งความคดี ขอความช่วยเหลือ ขอข้อมูลกฎหมายแรงงาน หรือขั้นตอนการลงทะเบียนของทางราชการ ติดต่อโดยตรง เราพูดภาษาไทย เขมร ลาว และพม่า', 'To report a case, request assistance, get information on labour law or the government registration process, contact us directly. We speak Thai, Khmer, Lao & Burmese.')
             }
           />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -121,7 +121,7 @@ export default async function ContactPage(props: { params: Promise<{ locale: Loc
               </div>
               <h2 className="t-h3 mt-3 text-white">{tx(locale, 'ส่งข้อความหาเรา', 'Message us on Facebook')}</h2>
               <p className="mt-4 text-sm leading-relaxed text-white/75">
-                {tx(locale, 'หากต้องการเรียนรู้เพิ่มเติมเกี่ยวกับ LPN ถามคำถามเกี่ยวกับงานของเรา หรือขอเข้าร่วมการประชุมหรืออภิปราย โปรดติดต่อเราทางอีเมลที่ลิงก์ด้านล่าง', 'To learn more about LPN, ask questions about our work, or request attendance in conferences or panel discussions, please contact us by email at the link below.')}
+                {tx(locale, 'หากต้องการเรียนรู้เพิ่มเติมเกี่ยวกับ LPN ถามคำถามเกี่ยวกับงานของเรา หรือขอเข้าร่วมการประชุมหรืออภิปราย โปรดติดต่อเราทางอีเมลที่ลิงก์ด้านล่าง', 'To learn more about LPN, ask questions about our work, or invite us to speak at a conference or panel, please email us at the link below.')}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href={FACEBOOK_URL} variant="primary">

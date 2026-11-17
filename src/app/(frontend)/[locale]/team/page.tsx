@@ -66,7 +66,7 @@ export default async function TeamPage(props: { params: Promise<{ locale: Locale
           name: 'สมัคร ทัพธานี',
           role: 'หัวหน้าฝ่ายคุ้มครองแรงงาน',
           quote: '"ทุกชีวิตคุ้มค่าแก่การกลับบ้าน"',
-          body: 'มีบทบาทสำคัญในการกู้ภัยลูกเรือประมงกว่า 2,000 คนจากอินโดนีเซีย ผู้รับรางวัลนักปกป้องสิทธิมนุษยชนปี 2562',
+          body: 'ร่วมช่วยลูกเรือประมงกว่า 2,000 คนกลับจากอินโดนีเซีย ผู้รับรางวัลนักปกป้องสิทธิมนุษยชนปี 2562',
         },
       ], [
         {
@@ -79,13 +79,13 @@ export default async function TeamPage(props: { params: Promise<{ locale: Locale
           name: 'Sompong Srakaew',
           role: 'Co-founder & Policy Advisor',
           quote: '"This work is my life."',
-          body: 'A social worker who founded LPN in 2004. His evidence-driven advocacy directly shaped the 2008 amendment of Thailand’s Anti-Trafficking in Persons Act.',
+          body: 'A social worker who founded LPN in 2004. His casework evidence helped shape the 2008 amendment of Thailand’s Anti-Trafficking in Persons Act.',
         },
         {
           name: 'Samak Thuptanee',
           role: 'Head, Labour Protection Unit',
           quote: '"Every life deserves to come home."',
-          body: 'Central to the rescue of 2,000+ fishers trafficked to Indonesia. Recipient of the 2019 Human Rights Defender award for anti-trafficking expertise.',
+          body: 'Helped bring home more than 2,000 fishers trafficked to Indonesia. Recipient of the 2019 Human Rights Defender award for anti-trafficking expertise.',
         },
       ])
 
@@ -98,10 +98,10 @@ export default async function TeamPage(props: { params: Promise<{ locale: Locale
         compact
         eyebrow={tx(locale, 'ทีม LPN', 'The LPN team')}
         title={
-          tx(locale, 'นักกิจกรรม นักสังคมสงเคราะห์ และอดีตแรงงานที่ปฏิเสธจะยอมแพ้', 'Activists, social workers, and former workers who refuse to look away.')
+          tx(locale, 'นักกิจกรรม นักสังคมสงเคราะห์ และอดีตแรงงาน', 'Activists, social workers, and former workers.')
         }
         lede={
-          tx(locale, 'เครือข่ายของเราเป็นทั้งหน่วยกู้ภัย หน่วยกฎหมาย ครู และผู้นำชุมชน รวมพลังกันเพื่อหยุดวงจรการแสวงหาประโยชน์จากแรงงาน', 'Our network is at once rescue team, legal aid, teachers, and community leaders — joined in the work of breaking labour exploitation.')
+          tx(locale, 'ในทีมมีทั้งคนลงพื้นที่ช่วยเหลือ คนดูเรื่องกฎหมาย ครู และผู้นำชุมชน ทุกคนทำงานเพื่อให้แรงงานไม่ถูกเอาเปรียบ', 'The team includes field responders, legal aid staff, teachers, and community leaders, all working to stop workers being exploited.')
         }
         stats={stats}
       />
@@ -153,7 +153,7 @@ export default async function TeamPage(props: { params: Promise<{ locale: Locale
 
           {team.length === 0 ? (
             <p className="mt-10 text-white/75">
-              {tx(locale, 'ยังไม่มีข้อมูลทีมงานในระบบ — โปรดเพิ่มข้อมูลในแผงควบคุม', 'No team members yet — add them from the admin panel.')}
+              {tx(locale, 'ยังไม่มีข้อมูลทีมงานในระบบ เพิ่มได้ในหลังบ้าน', 'No team members yet. Add them in the admin.')}
             </p>
           ) : (
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -169,7 +169,7 @@ export default async function TeamPage(props: { params: Promise<{ locale: Locale
       <CtaBand
         heading={tx(locale, 'ทำงานกับเรา', 'Work with us.')}
         body={
-          tx(locale, 'ทั้งบทบาทอาสาสมัคร นักศึกษาฝึกงาน หรือพันธมิตรองค์กร เราต้อนรับคนที่พร้อมยืนข้างแรงงาน', 'Volunteer, intern, or partner — we welcome anyone ready to stand with workers.')
+          tx(locale, 'เรารับอาสาสมัคร นักศึกษาฝึกงาน และองค์กรที่อยากทำงานร่วมกัน', 'Volunteers, interns, and partner organisations are welcome.')
         }
         actions={
           <>

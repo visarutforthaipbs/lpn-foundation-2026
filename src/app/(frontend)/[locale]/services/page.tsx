@@ -68,7 +68,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: Locale
     title: page?.meta?.title || 'Services',
     description:
       page?.meta?.description ||
-      'How LPN works in practice — rescue, legal aid, rights education, and community protection.',
+      'How LPN helps: rescue, legal aid, rights education, and community protection.',
   })
 }
 
@@ -84,7 +84,7 @@ export default async function ServicesPage(props: { params: Promise<{ locale: Lo
         { step: 'D', label: 'คืนสู่ชีวิตที่มีศักดิ์ศรี', body: 'การงาน การศึกษา และการรวมกลุ่มของผู้รอด' },
       ], [
         { step: 'A', label: 'A case is reported', body: 'Contact LPN using the number for your language.' },
-        { step: 'B', label: 'Assessment & rescue', body: 'Field team mobilises and coordinates with authorities.' },
+        { step: 'B', label: 'Assessment & rescue', body: 'The field team goes to the area and works with the authorities.' },
         { step: 'C', label: 'Protect & heal', body: 'Safe shelter, legal aid, and psychosocial recovery.' },
         { step: 'D', label: 'Return to dignity', body: 'Livelihoods, education, and survivor-led networks.' },
       ])
@@ -154,7 +154,7 @@ export default async function ServicesPage(props: { params: Promise<{ locale: Lo
           <SectionHeading
             tone="light"
             eyebrow={tx(locale, 'เส้นทางการช่วยเหลือ', 'How a case moves')}
-            title={tx(locale, 'จากสายโทรศัพท์สู่ชีวิตที่มีศักดิ์ศรี', 'From a phone call to a life restored.')}
+            title={tx(locale, 'จากโทรศัพท์หนึ่งสาย ถึงการกลับไปใช้ชีวิตได้', 'From the first call to getting life back on track.')}
           />
           <ol className="mt-12 grid gap-4 md:grid-cols-4">
             {journey.map((j, i) => (

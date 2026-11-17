@@ -56,7 +56,7 @@ export default async function OurWorkPage(props: { params: Promise<{ locale: Loc
       note: 'รายงานวิจัยแสดงข้อค้นพบตามขอบเขตและวิธีการของแต่ละโครงการ ไม่ใช่ผลลัพธ์ของการช่วยเหลือทุกราย',
       action: 'ดูรายงานและผลการทำงาน', href: '/impact',
       media: mediaMap.trainingCentre,
-      alt: 'การขับเคลื่อนเชิงนโยบายและความร่วมมือเพื่อสิทธิแรงงาน',
+      alt: 'งานนโยบายและงานร่วมกับพันธมิตรด้านสิทธิแรงงาน',
     },
   ], [
     {
@@ -87,7 +87,7 @@ export default async function OurWorkPage(props: { params: Promise<{ locale: Loc
       note: 'Each research report has its own scope and method. Its findings are not outcomes of every individual assistance case.',
       action: 'Explore impact and reports', href: '/impact',
       media: mediaMap.trainingCentre,
-      alt: 'Policy advocacy and multi-stakeholder partnership',
+      alt: 'Policy work with partners',
     },
   ])
 

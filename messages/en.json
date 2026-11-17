@@ -25,7 +25,7 @@
   },
   "quickExit": {
     "label": "Quick exit",
-    "aria": "Quick exit — leave this page and go to Google"
+    "aria": "Quick exit: leave this page and go to Google"
   },
   "helpForm": {
     "eyebrow": "Send a message",
@@ -53,14 +53,14 @@
     },
     "privacy": {
       "note": "Your message goes only to LPN Foundation staff and is used only to help with your case. It is not stored on this device and is deleted from LPN's system after the case is closed. You do not have to give your name, phone number or address.",
-      "reviewNote": "Draft wording — pending LPN review (consent {version})",
+      "reviewNote": "Draft wording, pending LPN review (consent {version})",
       "consent": "I understand and want to send this message to LPN"
     },
     "submit": "Send message",
     "submitting": "Sending…",
     "submitHint": "Nothing is saved until you press Send.",
     "errors": {
-      "textRequired": "Please tell us what happened — even one sentence is enough.",
+      "textRequired": "Please tell us what happened. One sentence is enough.",
       "textTooLong": "That is too long. Please keep it under {max} characters.",
       "contactTooLong": "Contact is too long. Please keep it under {max} characters.",
       "consentRequired": "Please tick the box to confirm you want to send this message.",
@@ -70,7 +70,7 @@
     },
     "success": {
       "badge": "Message sent",
-      "title": "Write this code down — use it to follow your case",
+      "title": "Write this code down. You need it to follow your case.",
       "codeLabel": "Tracking code",
       "writeDown": "Write this code on paper or take a screenshot. It is not saved on this device.",
       "notSaved": "When you press Done, the code disappears from the screen. Check progress at the Rights Guide's “Track my case” page.",

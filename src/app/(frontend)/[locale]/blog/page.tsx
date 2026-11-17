@@ -257,9 +257,9 @@ export default async function BlogIndex(props: {
 
       {/* ---------------------------------------------------------------- CTA */}
       <CtaBand
-        heading={tx(locale, 'งานของเราขับเคลื่อนด้วยผู้สนับสนุน', 'Our reporting is reader-funded.')}
+        heading={tx(locale, 'งานนี้เดินต่อได้เพราะผู้สนับสนุน', 'Supporters keep this work going.')}
         body={
-          tx(locale, 'การบริจาคของคุณช่วยให้ทีมภาคสนามของเราเดินทาง รายงาน และนำเรื่องราวของแรงงานไปสู่สาธารณะ', 'Your support keeps our field team reporting and bringing worker voices into public view.')
+          tx(locale, 'การบริจาคของคุณช่วยให้ทีมภาคสนามของเราเดินทาง รายงาน และนำเรื่องราวของแรงงานไปสู่สาธารณะ', 'Your support helps our field team travel, report, and share workers’ stories.')
         }
         actions={
           <>

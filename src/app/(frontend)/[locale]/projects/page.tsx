@@ -33,7 +33,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: Locale
     title: page?.meta?.title || 'Projects & Partners',
     description:
       page?.meta?.description ||
-      'LPN projects, partners, funders, and collaborative initiatives advancing labour rights.',
+      'LPN projects, partners, and funders working on labour rights.',
   })
 }
 
@@ -71,8 +71,8 @@ export default async function ProjectsPage(props: { params: Promise<{ locale: Lo
         { number: '05', title: 'การป้องกันแรงงานเด็ก', body: 'หยุดยั้งการใช้แรงงานเด็กในห่วงโซ่อุปทานและชุมชนแรงงานข้ามชาติ' },
         { number: '06', title: 'การศึกษาสำหรับเด็กข้ามชาติ', body: 'เปิดเส้นทางการเรียนรู้และการเข้าถึงการศึกษาภาครัฐของไทย' },
       ], [
-        { number: '01', title: 'Human & labour rights', body: 'Defend and expand the rights of migrant workers — both onshore and at sea.' },
-        { number: '02', title: 'Trauma recovery & shelter', body: 'Psychosocial healing, safe shelters, and dignified reintegration with families and communities.' },
+        { number: '01', title: 'Human & labour rights', body: 'Protect migrant workers’ rights on land and at sea.' },
+        { number: '02', title: 'Trauma recovery & shelter', body: 'Counselling, safe shelter, and support to return home to family and community.' },
         { number: '03', title: 'Anti-trafficking prevention', body: 'Hotlines, early-warning networks, and cooperation with state and private actors.' },
         { number: '04', title: 'Health & reproductive rights', body: 'Access to general and reproductive health services for migrant worker communities.' },
         { number: '05', title: 'Child labour prevention', body: 'Stop child labour in supply chains and in migrant-worker communities.' },
@@ -97,9 +97,9 @@ export default async function ProjectsPage(props: { params: Promise<{ locale: Lo
         backgroundAlt="กิจกรรมอบรมเยาวชนของ LPN"
         compact
         eyebrow={tx(locale, 'ความร่วมมือและพันธมิตร', 'Partnerships')}
-        title={tx(locale, 'การเปลี่ยนแปลงที่ยั่งยืนเกิดจากการทำงานร่วมกัน', 'Lasting change is built in coalition.')}
+        title={tx(locale, 'งานนี้ทำคนเดียวไม่ได้', 'We do not do this work alone.')}
         lede={
-          tx(locale, 'LPN ทำงานร่วมกับผู้ให้ทุน ภาคประชาสังคม เครือข่ายแรงงาน และพันธมิตรระหว่างประเทศ เพื่อขับเคลื่อนงานต้านการค้ามนุษย์และพัฒนาสิทธิแรงงานในไทย', 'LPN works with funders, civic groups, worker networks, and international partners to drive anti-trafficking action and improve labour rights in Thailand.')
+          tx(locale, 'LPN ทำงานร่วมกับผู้ให้ทุน ภาคประชาสังคม เครือข่ายแรงงาน และพันธมิตรระหว่างประเทศ ในงานต้านการค้ามนุษย์และสิทธิแรงงานในไทย', 'LPN works with funders, civic groups, worker networks, and international partners on anti-trafficking and labour rights in Thailand.')
         }
         stats={stats}
       />
@@ -108,8 +108,8 @@ export default async function ProjectsPage(props: { params: Promise<{ locale: Lo
       <Section tone="light" className="on-light">
         <Container>
           <SectionHeading
-            eyebrow={tx(locale, 'ประเด็นที่เราขับเคลื่อน', 'Areas of focus')}
-            title={tx(locale, 'ประเด็นที่เราขับเคลื่อน', 'Priority issues we drive')}
+            eyebrow={tx(locale, 'ประเด็นที่เราทำงาน', 'Areas of focus')}
+            title={tx(locale, 'เรื่องที่ LPN ทำงานอยู่', 'What we work on')}
           />
           <div className="mt-12">
             {issues.map((i) => (

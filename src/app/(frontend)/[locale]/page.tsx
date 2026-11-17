@@ -124,7 +124,7 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
     ['สร้างหลักฐานเพื่อเปลี่ยนระบบ', 'ใช้ข้อค้นพบที่ตรวจสอบได้ในการทำงานกับพันธมิตร ผู้กำหนดนโยบาย และเวทีระหว่างประเทศ'],
   ], [
     ['Listen and respond', 'Understand the problem and connect people with safe, appropriate support.'],
-    ['Learn with communities', 'Share rights knowledge and identify recurring systemic barriers.'],
+    ['Learn with communities', 'Share rights knowledge and notice the problems that keep coming back.'],
     ['Build evidence for change', 'Use verified findings with partners, policy makers, and international forums.'],
   ])
 
@@ -322,13 +322,13 @@ export default async function HomePage(props: { params: Promise<{ locale: Locale
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <p className="eyebrow text-white/70">
-            {tx(locale, 'เครือข่ายแรงงานร่วมขับเคลื่อน', 'Worker-Led Community Networks')}
+            {tx(locale, 'เครือข่ายผู้นำแรงงาน', 'Worker-led networks')}
           </p>
           <h2 className="t-h2 mt-4 text-white">
-            {tx(locale, 'พลังของแรงงานข้ามชาติในการรวมกลุ่มและพึ่งพาตนเอง', 'Migrant Workers Organizing for Collective Strength')}
+            {tx(locale, 'แรงงานข้ามชาติรวมกลุ่มดูแลกันเอง', 'Migrant workers who organise and look after each other')}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
-            {tx(locale, 'LPN ทำงานเคียงข้างเครือข่ายผู้นำแรงงาน 5 กลุ่ม เพื่อส่งต่อข้อมูล คุ้มครองสิทธิ และสร้างความเข้มแข็งจากภายในชุมชน', 'LPN works alongside five organized migrant leadership groups to share verified information, monitor conditions, and build community resilience.')}
+            {tx(locale, 'LPN ทำงานกับกลุ่มผู้นำแรงงาน 5 กลุ่ม พวกเขาส่งข่าวที่ตรวจสอบแล้วต่อในชุมชน คอยดูสภาพการทำงาน และช่วยกันเมื่อมีคนเดือดร้อน', 'LPN works with five migrant leaders’ groups. They pass on checked information, keep an eye on working conditions, and step in when someone needs help.')}
           </p>
         </div>
 
