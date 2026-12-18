@@ -14,11 +14,13 @@ at `lpn-foundation-2026.vercel.app` (One CI shipped 23 Oct; help form PR #4 pend
 
 ## Phase A — finish the site (code: this week)
 - [ ] merge website PR #4 (help form → intake API) — owner "merge"
-- [ ] legacy Wix URL map: crawl the live Wix sitemap, add 301s for anything not already covered (DEPLOY.md §5 URL continuity)
+- [x] legacy Wix URL map (2026-12-18, ae791cd, local until ship): crawl the live Wix sitemap, add 301s for anything not already covered (DEPLOY.md §5 URL continuity)
       Checked 2026-11-06 (66 legacy paths vs preview): all pages + posts resolve EXCEPT
       `/blog/categories/{press,publications,whats-new}` (Wix 200, new 404 → 301 to /en/blog or a filter) and
       `/th/post/17-seriously-inspiring-mission-and-vision-statement-of-lpn` (Wix 200, new 404 → 301 to its EN post).
-      Unprefixed legacy paths (`/ghost-fleet`, `/post/x`) currently 307 → `/en/…`: make them permanent (308/301) —
+      DONE in code: `/blog/categories/:slug` → `/:locale/blog?category=:slug` (308); `/th/post/<en-only slug>` falls back to
+      the other language's slug map; unprefixed paths 308 → `/en/…` (src/proxy.ts; bare `/` keeps language detection).
+      Was: unprefixed legacy paths (`/ghost-fleet`, `/post/x`) 307 → `/en/…`: make them permanent (308/301) —
       Wix served English at the root, so Google should see a permanent move, not a temporary one.
 - [ ] SEO keep-list for traffic pages (Ghost Fleet first): keep the exact URL `/th/ghost-fleet` + `/en/ghost-fleet`;
       meta description at least as rich as Wix's (names Patima, Shannon Service, Vulcan); og:image = the film still,
@@ -67,6 +69,10 @@ Vercel) and `intake` (sev02 tunnel + Access). Renew it ONE last year (~US$30) so
 Owner collects these in one meeting with LPN; each is a checkbox in PRD-IMPLEMENTATION-STATUS.md.
 
 ## Phase C — cutover (one evening, ~1 h, low traffic, owner + me + lighthouse-ops on standby)
+Status 2026-12-18: Vercel domains `lpnfoundation.org` + `www` ADDED to project lpn-foundation-2026 (invalid-config until DNS — expected).
+The Cloudflare pending zone no longer answers (`dig @adi.ns.cloudflare.com lpnfoundation.org` → REFUSED) — probably dropped while
+pending; re-add the zone in the LPN Cloudflare account (visarutforlpn@gmail.com) and let it re-scan the Wix records.
+`lpnrightguide.site` LAPSED 2026-12-09 (Namecheap parking; intake unreachable) — renew in the grace period.
 Pre-flight (day before): export Wix DNS screenshot; `dig` all 15 records; Vercel → Domains add `lpnfoundation.org` + `www`
 (Vercel shows "invalid configuration" until DNS moves — expected); confirm Google Workspace MX/TXT present in Cloudflare.
 1. Cloudflare DNS (zone still pending — edits are allowed): change `www` CNAME → `cname.vercel-dns.com` (DNS only),
