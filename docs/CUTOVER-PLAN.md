@@ -34,8 +34,10 @@ at `lpn-foundation-2026.vercel.app` (One CI shipped 23 Oct; help form PR #4 pend
 - [x] Right Guide links (home, our-work, get-help, footer) → `https://guide.lpnfoundation.org/` (2026-11-16, local)
 
 ## Subdomains guide + intake — owner decision 2026-11-16 (drop lpnrightguide.site)
-`lpnrightguide.site`: Namecheap, expires **2026-12-09**, NS Cloudflare (adi/cody); it carries BOTH `www` (Right Guide,
-Vercel) and `intake` (sev02 tunnel + Access). Renew it ONE last year (~US$30) so redirects + RFID cards keep working.
+`lpnrightguide.site`: Namecheap, lapsed **2026-12-09**, NOT renewed. **Owner decision 2026-12-18: LPN pays for ONE domain
+only — lpnfoundation.org.** Every endpoint moves under it; lpnrightguide.site is let go (no 12-month redirect). Consequences
+accepted: intake is unreachable until the cutover; RFID cards / links printed with lpnrightguide.site stop working and the
+name can later be registered by someone else (reprogram tags to guide.lpnfoundation.org where possible).
 - guide — does NOT wait for cutover (a CNAME/A in Wix DNS is enough):
   - [x] Vercel: `guide.lpnfoundation.org` added to project `rfid-rights-lpn-2025` (CLI, 2026-11-16)
   - [x] sev02 `CORS_ORIGINS` += `https://guide.lpnfoundation.org` (backup `.env.bak-20261116-cors`; preflight 204 verified)
@@ -43,7 +45,7 @@ Vercel) and `intake` (sev02 tunnel + Access). Renew it ONE last year (~US$30) so
   - [x] Turnstile widget `lpn-intake` (CF account visarutforlpn@gmail.com) already lists `lpnfoundation.org` since 23 Oct — covers guide/www.
         Proof: widget rendered on guide → 600010 (bot check, automation) vs lpn-foundation-2026.vercel.app → 110200 (host not allowed)
   - [x] Vercel env `NEXT_PUBLIC_SITE_URL` www.lpnrightguide.site → https://guide.lpnfoundation.org; PR #4 merged (8a8ffba); prod ● Ready; canonical/robots/sitemap = guide
-  - [x] Vercel: `www.lpnrightguide.site` + apex → 308 to `guide.lpnfoundation.org`, path + query kept (`?uid=` RFID links survive). Keep 12 months
+  - [x] Vercel: `www.lpnrightguide.site` + apex → 308 to `guide.lpnfoundation.org` (works only while the domain resolves — ends with the lapse)
   - [ ] test /voice-report + /track on a real phone on the new host (owner)
   - NOTE: website preview lpn-foundation-2026.vercel.app is NOT a Turnstile hostname → the /get-help form can't pass there; fine after cutover (www.lpnfoundation.org is covered)
 - intake — needs the lpnfoundation.org zone on Cloudflare (tunnel hostnames only work on a Cloudflare zone) = Phase C:
@@ -51,7 +53,10 @@ Vercel) and `intake` (sev02 tunnel + Access). Renew it ONE last year (~US$30) so
         copy the Access app/policies from intake.lpnrightguide.site to the new host
   - [ ] cutover night: sev02 `AUTH_URL` + `PUBLIC_DASHBOARD_URL` → `https://intake.lpnfoundation.org`; recreate app+worker
         (staff log in once again); Right Guide + website `NEXT_PUBLIC_INTAKE_URL` → new host, redeploy both
-  - [ ] keep `intake.lpnrightguide.site` serving the public API until 2027-12 (old cached app builds still post there)
+  - [~] DROPPED 2026-12-18 (one-domain decision): no overlap period on intake.lpnrightguide.site
+  - [ ] Vercel `NEXT_PUBLIC_INTAKE_URL` (website + rfid-rights-lpn-2025, prod+preview) → https://intake.lpnfoundation.org, redeploy both.
+        `vercel env rm` now demands `--confirm-name` "only after a human approves" → do it with the owner on cutover night.
+  - [ ] sev02 CORS_ORIGINS: drop https://www.lpnrightguide.site after cutover
 - [ ] run `scripts/health_check.py` + HIG matrix one last time on the preview; Lighthouse mobile ≥ 90 perf on /th
 
 ## Donate page — status 2026-10-25
