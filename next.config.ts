@@ -71,10 +71,15 @@ const nextConfig: NextConfig = {
       // instead of a dead /events path.
       ['events-page', ''],
     ]
-    return renamed.flatMap(([from, to]) => [
-      { source: `/${from}`, destination: `/${to}`, permanent: true },
-      { source: `/:locale(en|th)/${from}`, destination: `/:locale/${to}`, permanent: true },
-    ])
+    return [
+      ...renamed.flatMap(([from, to]) => [
+        { source: `/${from}`, destination: `/${to}`, permanent: true },
+        { source: `/:locale(en|th)/${from}`, destination: `/:locale/${to}`, permanent: true },
+      ]),
+      // Wix blog category pages → the blog list filtered by the same category slug.
+      { source: '/blog/categories/:slug', destination: '/en/blog?category=:slug', permanent: true },
+      { source: '/:locale(en|th)/blog/categories/:slug', destination: '/:locale/blog?category=:slug', permanent: true },
+    ]
   },
 }
 
