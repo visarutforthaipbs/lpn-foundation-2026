@@ -2,7 +2,8 @@ import Image from 'next/image'
 import { setRequestLocale } from 'next-intl/server'
 import { ArrowDown, GraduationCap, Lifebuoy, Scales } from '@phosphor-icons/react/ssr'
 import type { Locale } from '@/i18n/routing'
-import { DonationChannelPreview, type BankAccount } from '@/components/DonationChannelPreview'
+import type { BankAccount } from '@/components/DonationChannelPreview'
+import { DonateBankTransfer } from '@/components/DonateBankTransfer'
 import { ButtonLink, Container, Section } from '@/components/ui'
 import { getFooter, getPage } from '@/lib/api'
 import { buildMetadata } from '@/lib/seo'
@@ -56,7 +57,6 @@ export default async function DonatePage({ params }: { params: Promise<{ locale:
   ] as const)
 
   return <>
-    <div className="border-b border-black/15 bg-paper py-3 text-black on-light"><Container><p className="text-sm font-semibold">{tx(locale, 'แบบร่างสำหรับหารือกับปฏิมา · ยังไม่มีการชำระเงิน · ช่องทางและจำนวนเงินเป็นตัวอย่าง', 'Design for discussion with Patima · Payments inactive · Methods and amounts are illustrative')}</p></Container></div>
     <section className="bg-black text-white"><Container className="grid lg:grid-cols-[1.1fr_1fr]">
       <div className="py-12 pr-0 sm:py-16 lg:pr-12">
         <p className="eyebrow text-white/70">{tx(locale, 'สนับสนุน LPN', 'Support LPN')}</p>
@@ -67,16 +67,18 @@ export default async function DonatePage({ params }: { params: Promise<{ locale:
       <div className="relative min-h-60 lg:my-8"><Image src="/images/community-outreach.jpg" alt={tx(locale, 'การทำงานกับชุมชนของ LPN', 'LPN working with communities')} fill priority sizes="(max-width: 1023px) 100vw, 45vw" className="object-cover" /></div>
     </Container></section>
 
-    <Section tone="paper"><Container><TxProvider dict={draftDict(locale)}><DonationChannelPreview locale={locale} bank={bank} /></TxProvider></Container></Section>
+    <Section tone="paper"><Container>{bank
+      ? <TxProvider dict={draftDict(locale)}><DonateBankTransfer locale={locale} bank={bank} /></TxProvider>
+      : <div id="giving-channels" className="scroll-mt-44 max-w-2xl"><h2 className="t-h2">{tx(locale, 'ติดต่อ LPN เพื่อบริจาค', 'Contact LPN to give')}</h2><p className="mt-4 leading-relaxed text-black/75">{tx(locale, 'ติดต่อทีม LPN เพื่อรับข้อมูลบัญชีมูลนิธิ', 'Contact the LPN team for the foundation’s account details.')}</p><div className="mt-6"><ButtonLink href="/contact" variant="solidDark">{tx(locale, 'คุยกับ LPN', 'Talk with LPN')}</ButtonLink></div></div>}
+    </Container></Section>
 
     <Section><Container>
       <div className="flex flex-wrap items-end justify-between gap-5"><h2 className="t-h2 max-w-2xl">{tx(locale, 'การสนับสนุนหนึ่งครั้ง เชื่อมงานสามด้าน', 'One gift supports three kinds of work.')}</h2><ButtonLink href="/impact" variant="ghostDark">{tx(locale, 'ดูผลการทำงานและรายงาน', 'Explore impact and reports')}</ButtonLink></div>
       <div className="mt-8 grid gap-5 md:grid-cols-3">{streams.map(([Icon, title, image]) => <article key={title} className="bg-paper"><div className="relative aspect-3/2">{image ? <Image src={image} alt="" fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover" /> : <div className="flex h-full flex-col items-center justify-center gap-5 bg-black p-6 text-white"><Scales size={64} className="text-brand-yellow" aria-hidden="true" /><p className="text-center text-sm font-semibold">{tx(locale, 'หลักฐาน → เสียงของแรงงาน → การเปลี่ยนแปลง', 'Evidence → Worker voice → Change')}</p></div>}</div><div className="flex items-center gap-3 border-t-4 border-current p-5"><Icon size={23} aria-hidden="true" /><h3 className="text-xl font-semibold">{title}</h3></div></article>)}</div>
-      <p className="mt-5 max-w-2xl text-sm leading-relaxed text-black/65">{tx(locale, 'รายละเอียดการใช้เงินและความต้องการปัจจุบันจะยืนยันกับ LPN ก่อนเผยแพร่แคมเปญ', 'LPN will confirm current funding needs and how gifts are used before a campaign is published.')}</p>
+      <p className="mt-5 max-w-2xl text-sm leading-relaxed text-black/65">{tx(locale, 'อยากสนับสนุนโครงการใดโครงการหนึ่งโดยเฉพาะ ติดต่อ LPN เพื่อสอบถามว่าตอนนี้มีโครงการใดกำลังระดมทุน', 'Want to sponsor a specific project? Contact LPN to hear which projects are currently seeking funding.')}</p>
     </Container></Section>
 
     <Section tone="dark" tight><Container className="flex flex-wrap items-center justify-between gap-6"><div><p className="eyebrow text-white/70">{tx(locale, 'องค์กรและพันธมิตร', 'Institutions and partners')}</p><h2 className="t-h3 mt-4 text-white">{tx(locale, 'ร่วมสนับสนุนงานระยะยาว', 'Build a longer-term partnership')}</h2></div><ButtonLink href="/contact" variant="ghostLight">{tx(locale, 'คุยกับ LPN', 'Talk with LPN')}</ButtonLink></Container></Section>
 
-    <Section tone="paper" tight><Container><details className="border border-black/15 bg-white p-6"><summary className="flex min-h-11 cursor-pointer items-center text-lg font-semibold">{tx(locale, 'หัวข้อสำหรับหารือกับปฏิมา', 'Decisions to review with Patima')}</summary><div className="mt-6 grid gap-7 md:grid-cols-2"><div><h3 className="font-semibold">{tx(locale, 'ช่องทางในประเทศไทย', 'Thailand channel')}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/70"><li>{tx(locale, 'บัญชีมูลนิธิและ QR รับเงินที่ต้องการใช้', 'Foundation bank account and approved payment QR.')}</li><li>{tx(locale, 'ผู้รับผิดชอบยืนยันยอดและออกใบเสร็จ', 'Who reconciles gifts and issues receipts.')}</li><li>{tx(locale, 'สถานะภาษีและข้อมูลที่ต้องใช้ขอใบเสร็จ', 'Confirmed tax status and information needed for a receipt.')}</li></ul></div><div><h3 className="font-semibold">{tx(locale, 'ช่องทางต่างประเทศ', 'International channel')}</h3><ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/70"><li>{tx(locale, 'พันธมิตรรับเงิน ค่าธรรมเนียม และรอบโอนเงิน', 'Receiving partner, fees, and payout schedule.')}</li><li>{tx(locale, 'สกุลเงิน ช่องทางชำระ และการบริจาครายเดือน', 'Currencies, payment methods, and monthly giving.')}</li><li>{tx(locale, 'ประเทศที่ออกใบเสร็จ และผู้ดูแลความสัมพันธ์กับผู้บริจาค', 'Receipt jurisdictions and donor relationship ownership.')}</li></ul></div></div></details></Container></Section>
   </>
 }
