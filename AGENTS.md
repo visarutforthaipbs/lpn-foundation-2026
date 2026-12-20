@@ -183,8 +183,18 @@ so local media uploads create real blob files but only local DB rows. Refresh th
   public) before merge; posts to the intake API (sev02), never to Payload.
 - 13 of 64 Thai posts have no cover image → grey box in the blog grid.
 - Donate page bank details: verified by Patima (Messenger, 2026-10-25) and live on prod since 2026-11-16. PromptPay ID + receipt wording still pending from LPN.
-  The donate page "โอนเงิน" panel (DonationChannelPreview) reads Site → Footer bank fields; the branch is part of `bankName`
+  Since 2026-12-20 (go-live readiness) `/donate` renders `DonateBankTransfer` — the verified account for Thai transfers and the
+  same account + SWIFT for international wires, exactly as the Wix donate page did. No amounts/QR/checkout and no draft banner.
+  `DonationChannelPreview` (amount picker, PromptPay QR placeholder, partner checkout) now lives only on `/donate/preview`;
+  bring it back to `/donate` only after LPN gives an official PromptPay ID / giving partner.
+  Both read Site → Footer bank fields; the branch is part of `bankName`
   (th `ธนาคารกรุงไทย สาขาจามจุรีสแควร์`, en `Krungthai Bank, Chamchuri Square branch`) and is split on `สาขา` / `, … branch`. Edit in /admin, not in code.
+- `/stories`: while no Story has cleared consent + safety review, the section shows LPN's 4 latest published posts
+  that have a cover (getPosts) instead of an empty-state sentence. Approved Stories replace them automatically.
+- Help form consent text (`messages/*.json` `help.privacy.reviewNote`) still prints "ข้อความฉบับร่าง รอ LPN ตรวจทาน" — remove only
+  after LPN signs off the consent wording (sign-off item 4).
+- Home-page proof numbers from Wix ("4,986 fishermen", UN-ACT "7 in 10") are deliberately NOT on the new site until LPN
+  confirms period/source (PRD-2026 §125, POSITIONING-STRATEGY).
 - Post text formatting (2026-11-17): Wix-import blank paragraphs removed from all 89 posts on Neon (1,114 empty
   paragraphs + 31 empty headings; 6 spacing/quote fixes by local Typhoon behind a letters-identical guard).
   Re-run for new imports: `/usr/bin/python3 scripts/clean_post_format.py --db <url> --report r.json --sql r.sql`
