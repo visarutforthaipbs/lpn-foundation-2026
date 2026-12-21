@@ -1,4 +1,6 @@
+import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
+import { buildMetadata } from '@/lib/seo'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { getPosts, getCategories } from '@/lib/api'
@@ -12,6 +14,34 @@ import { dateLocale, isDraftLocale } from '@/i18n/locales'
 
 /** Posts per page — a glanceable grid (HIG: progressive disclosure), not all 64 at once. */
 const PAGE_SIZE = 12
+
+export async function generateMetadata(props: {
+  params: Promise<{ locale: Locale }>
+  searchParams: Promise<{ category?: string; page?: string }>
+}): Promise<Metadata> {
+  const { locale } = await props.params
+  const { category, page: pageParam } = await props.searchParams
+  const page = Math.max(1, Number.parseInt(pageParam ?? '1', 10) || 1)
+  const base = buildMetadata({
+    locale,
+    path: '/blog',
+    title: tx(locale, 'ข่าวสารและบทความ', 'News & Stories'),
+    description: tx(
+      locale,
+      'ข่าว รายงานภาคสนาม และเรื่องเล่าจาก LPN เรื่องการค้ามนุษย์ แรงงานบังคับ และสิทธิแรงงานข้ามชาติในประเทศไทย โดยเฉพาะแรงงานประมง',
+      'News, field reports and stories from LPN on human trafficking, forced labour and migrant workers’ rights in Thailand, especially in the fishing industry.',
+    ),
+  })
+  // Filtered/paginated views: self-canonical, crawlable, but only the main list carries hreflang.
+  if (!category && page === 1) return base
+  const qs = new URLSearchParams({ ...(category ? { category } : {}), ...(page > 1 ? { page: String(page) } : {}) })
+  return {
+    ...base,
+    title: `${base.title as string}${page > 1 ? tx(locale, ` — หน้า ${page}`, ` — page ${page}`) : ''}`,
+    alternates: { canonical: `/${locale}/blog?${qs}` },
+    ...(category ? { robots: { index: false, follow: true } } : {}),
+  }
+}
 
 export default async function BlogIndex(props: {
   params: Promise<{ locale: Locale }>

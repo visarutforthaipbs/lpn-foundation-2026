@@ -15,7 +15,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: Locale
   const { locale } = await props.params
   return buildMetadata({
     locale, path: '/stories',
-    title: tx(locale, 'เรื่องราว — LPN', 'Stories — LPN'),
+    title: tx(locale, 'เรื่องราว', 'Stories'),
     description: tx(locale, 'เรื่องราวที่ได้รับอนุญาตให้เผยแพร่และประวัติการทำงานของ LPN', 'Approved stories and the history of LPN’s work.'),
   })
 }

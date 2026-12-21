@@ -10,6 +10,7 @@ import { MotionProvider } from '@/components/motion'
 import '../styles.css'
 
 import { SITE_URL_OBJ } from '@/lib/seo'
+import { JsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/jsonld'
 import { isReviewed } from '@/i18n/review'
 import { tx } from '@/i18n/tx'
 
@@ -119,6 +120,7 @@ export default async function LocaleLayout(props: {
       className={`${ibmPlexSans.variable} ${ibmPlexSansThai.variable} ${ibmPlexSansThaiLooped.variable} ${notoMyanmar.variable} ${notoKhmer.variable} ${notoLao.variable}`}
     >
       <body>
+        <JsonLd graph={[organizationJsonLd(locale as Locale), websiteJsonLd()]} />
         <a href="#main" className="skip-link">
           {tx(locale, 'ข้ามไปยังเนื้อหา', 'Skip to content')}
         </a>

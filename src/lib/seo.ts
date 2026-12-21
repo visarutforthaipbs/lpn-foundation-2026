@@ -23,9 +23,36 @@ function resolveSiteUrl(): URL {
 export const SITE_URL_OBJ = resolveSiteUrl()
 export const SITE_URL = SITE_URL_OBJ.origin
 
+/** Locales a native speaker has signed off — the only ones that get hreflang / sitemap entries. */
+export const INDEXED_LOCALES = routing.locales.filter((l) => isReviewed(l))
+
+/** Thai is the organisation's primary language; x-default points there. */
+export const DEFAULT_LOCALE: Locale = 'th'
+
+/**
+ * Search/answer engines show ~155–160 characters. Clamp long CMS excerpts on a word
+ * (or Thai-safe character) boundary instead of letting Google truncate mid-word.
+ */
+export function clampDescription(text?: string | null, max = 160): string | undefined {
+  if (!text) return undefined
+  const clean = text.replace(/\s+/g, ' ').trim()
+  if (!clean) return undefined
+  if (clean.length <= max) return clean
+  const cut = clean.slice(0, max - 1)
+  const lastSpace = cut.lastIndexOf(' ')
+  return `${(lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[\s,.;:–—-]+$/, '')}…`
+}
+
+/** Absolute URL for a site-relative path or pass-through for absolute URLs. */
+export function absoluteUrl(pathOrUrl: string): string {
+  return /^https?:\/\//.test(pathOrUrl) ? pathOrUrl : `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`
+}
+
 /**
  * Builds localized metadata with hreflang alternates.
  * @param path Locale-agnostic path, e.g. "" for home, "/about", "/post/foo".
+ * @param locales Locales this exact path exists in. Defaults to every reviewed locale; posts pass
+ *                only their own language so hreflang never points at a URL that 404s.
  */
 export function buildMetadata({
   locale,
@@ -33,43 +60,66 @@ export function buildMetadata({
   title,
   description,
   image,
+  imageAlt,
+  locales,
+  article,
 }: {
   locale: Locale
   path: string
   title: string
   description?: string
   image?: string
+  imageAlt?: string
+  locales?: Locale[]
+  article?: { publishedTime?: string; modifiedTime?: string; authors?: string[]; section?: string }
 }): Metadata {
-  // hreflang only for locales a native speaker has signed off (src/i18n/review.ts).
-  const reviewed = routing.locales.filter((l) => isReviewed(l))
-  const languages = Object.fromEntries(reviewed.map((l) => [l, `/${l}${path}`]))
+  const available = (locales ?? INDEXED_LOCALES).filter((l) => INDEXED_LOCALES.includes(l))
+  const languages: Record<string, string> = Object.fromEntries(available.map((l) => [l, `/${l}${path}`]))
+  // x-default only when the page really exists in several languages.
+  if (available.length > 1) {
+    languages['x-default'] = `/${available.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : available[0]}${path}`
+  }
 
   // OG wants POSIX-style locales (th_TH), not route codes (th).
   const ogLocale = LOCALE_META[locale]?.og ?? 'en_US'
-  const ogAlternate = reviewed.filter((l) => l !== locale).map((l) => LOCALE_META[l].og)
-  const shareImage = image ?? `${SITE_URL}/images/lpn-share.png`
+  const ogAlternate = available.filter((l) => l !== locale).map((l) => LOCALE_META[l].og)
+  const shareImage = image ? absoluteUrl(image) : `${SITE_URL}/images/lpn-share.png`
+  const desc = clampDescription(description)
+  const images = [
+    image
+      ? { url: shareImage, ...(imageAlt ? { alt: imageAlt } : {}) }
+      : { url: shareImage, width: 1200, height: 630, alt: 'LPN Foundation' },
+  ]
 
   return {
     title,
-    description,
+    description: desc,
     alternates: {
       canonical: `/${locale}${path}`,
       languages,
     },
     openGraph: {
       title,
-      description,
+      description: desc,
       url: `${SITE_URL}/${locale}${path}`,
       siteName: 'LPN Foundation',
       locale: ogLocale,
       alternateLocale: ogAlternate,
-      type: 'website',
-      images: [{ url: shareImage, width: 1200, height: 630 }],
+      images,
+      ...(article
+        ? {
+            type: 'article' as const,
+            publishedTime: article.publishedTime,
+            modifiedTime: article.modifiedTime,
+            authors: article.authors,
+            section: article.section,
+          }
+        : { type: 'website' as const }),
     },
     twitter: {
       card: 'summary_large_image',
       title,
-      description,
+      description: desc,
       images: [shareImage],
     },
   }

@@ -167,6 +167,24 @@ minutes. Content edited locally is NOT live: every change is logged in `~/.herme
 pending-prod-content.md` and replayed on prod at ship time (dump affected rows first). Media still lives in Vercel Blob,
 so local media uploads create real blob files but only local DB rows. Refresh the clone with pg_dump (pg 17) → pg_restore.
 
+## SEO / AIEO (2026-12-20)
+- Every route builds metadata through `buildMetadata` (`src/lib/seo.ts`): canonical, hreflang (reviewed locales + `x-default` → th),
+  OG/Twitter. The layout title template adds `· LPN Foundation` — page titles must NOT end in `— LPN` too.
+- Posts exist in ONE language: hreflang = own language only (`locales: [post.locale]`), and `/en/post/<thai-slug>` (or the
+  reverse) 308s to the real URL. Description = CMS meta/excerpt; under 70 chars → body text; under 40 (Wix "Read more" stubs) → title.
+- `/blog?page=n` self-canonical + "— หน้า n"; `/blog?category=` is `noindex, follow`.
+- JSON-LD (`src/lib/jsonld.tsx`): layout renders `NGO` + `WebSite`; posts add `NewsArticle` + `BreadcrumbList`. Only facts already
+  public on the site — never hotlines, emails, bank data. Validate any change by `JSON.parse` of every block on all sitemap URLs.
+- `sitemap.ts` (revalidate 1 h): lastmod from post `updatedAt`, x-default alternates, reviewed locales only (my/km/lo drafts stay out).
+- `robots.ts`: `/admin` + `/api/` disallowed, `/api/media/file/` allowed (og:image, image search). AI search AND training agents are
+  named and allowed on purpose (owner decision, reversible — the comment in the file says how to block training only).
+- `/llms.txt` (`src/app/llms.txt/route.ts`, Markdown, 1 h) is built from the CMS: org summary, key pages th+en, latest posts.
+- Canonical host comes from `NEXT_PUBLIC_SERVER_URL`, else `VERCEL_PROJECT_PRODUCTION_URL` (= www.lpnfoundation.org on prod).
+- Thai `/th/projects` + `/th/services` showed English titles because `pages_locales.meta_*` was empty for th — a content gap, fixed in
+  the CMS (Neon). Thin page meta descriptions are fixed in the CMS too (SEO tab), not in code. Audit trail: `~/.hermes/profiles/
+  lpn-website/audit/seo-20261220/` (probe, before-CSVs, SQL).
+- Next 16.2.6 returned 500 for non-ASCII post URLs in the wrong locale (unencoded cache-tag header). Fixed by next 16.2.12 — don't pin below it.
+
 ## 7. Open items (keep true)
 
 - **DNS cutover to Vercel not done** — `www.lpnfoundation.org` still serves Wix. 2026-10-23: owner

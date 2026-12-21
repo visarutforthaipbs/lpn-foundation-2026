@@ -24,7 +24,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: Locale
   return buildMetadata({
     locale,
     path: '/about',
-    title: page?.meta?.title || (tx(locale, 'เกี่ยวกับเรา — LPN', 'About — LPN')),
+    title: page?.meta?.title || (tx(locale, 'เกี่ยวกับเรา', 'About')),
     description:
       page?.meta?.description ||
       (tx(locale, 'LPN ทำงานด้านสิทธิแรงงานข้ามชาติในประเทศไทยมาตั้งแต่ปี 2547 ช่วยคนที่มีปัญหาวันนี้ และทำงานให้ระบบปลอดภัยขึ้นในวันหน้า', 'LPN has worked on migrant workers’ rights in Thailand since 2004, helping people with problems today and working to make the system safer tomorrow.')),

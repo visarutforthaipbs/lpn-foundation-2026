@@ -111,11 +111,37 @@ export async function getAllPostSlugs() {
     depth: 0,
     limit: 500,
     where: published,
-    select: { slug: true, language: true },
+    select: { slug: true, language: true, updatedAt: true, publishedAt: true },
   })
   return docs
     .filter((d) => d.slug)
-    .map((d) => ({ slug: d.slug as string, language: (d.language as Locale) ?? 'en' }))
+    .map((d) => ({
+      slug: d.slug as string,
+      language: (d.language as Locale) ?? 'en',
+      updatedAt: (d.updatedAt as string | undefined) ?? undefined,
+      publishedAt: (d.publishedAt as string | null | undefined) ?? undefined,
+    }))
+}
+
+/** Latest published posts in their own language, for llms.txt. */
+export async function getPostDigest(limit = 40) {
+  const payload = await getPayloadClient()
+  const out: { slug: string; language: Locale; title: string; excerpt?: string | null; publishedAt?: string | null }[] = []
+  for (const language of ['th', 'en'] as const) {
+    const { docs } = await payload.find({
+      collection: 'posts',
+      locale: language,
+      depth: 0,
+      limit,
+      sort: '-publishedAt',
+      where: { and: [published, { language: { equals: language } }] },
+      select: { slug: true, title: true, excerpt: true, publishedAt: true },
+    })
+    for (const d of docs) {
+      if (d.slug && d.title) out.push({ slug: d.slug, language, title: d.title, excerpt: d.excerpt, publishedAt: d.publishedAt })
+    }
+  }
+  return out
 }
 
 export async function getCategories(locale: Locale) {

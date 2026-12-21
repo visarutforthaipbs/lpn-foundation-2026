@@ -1,30 +1,47 @@
 import type { MetadataRoute } from 'next'
-import { routing } from '@/i18n/routing'
 import { getAllPageSlugs, getAllPostSlugs, getStories } from '@/lib/api'
-import { SITE_URL } from '@/lib/seo'
-import { isReviewed } from '@/i18n/review'
+import { SITE_URL, INDEXED_LOCALES, DEFAULT_LOCALE } from '@/lib/seo'
+
+// Rebuilt at most hourly so new posts reach crawlers without a redeploy.
+export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [pageSlugs, posts, englishStories, thaiStories] = await Promise.all([
     getAllPageSlugs(), getAllPostSlugs(), getStories('en'), getStories('th'),
   ])
   const entries: MetadataRoute.Sitemap = []
+  const newestPost = posts.reduce<string | undefined>((max, p) => {
+    const d = p.updatedAt ?? p.publishedAt ?? undefined
+    return d && (!max || d > max) ? d : max
+  }, undefined)
 
-  // Shared paths (home, blog, pages) exist in both locales with hreflang alternates.
+  // Shared paths (home, blog, pages) exist in every reviewed locale with hreflang + x-default.
+  // Unreviewed machine-draft locales (my/km/lo) stay out until signed off — src/i18n/review.ts.
   const shared = new Set<string>(['', '/blog', '/get-help', '/our-work', '/impact', '/stories', '/donate', '/contact'])
   for (const s of pageSlugs) if (s !== 'home') shared.add(`/${s}`)
   for (const p of shared) {
-    // Unreviewed machine-draft locales (my/km/lo) stay out until signed off — src/i18n/review.ts.
-    const indexed = routing.locales.filter((l) => isReviewed(l))
-    const languages = Object.fromEntries(indexed.map((l) => [l, `${SITE_URL}/${l}${p}`]))
-    for (const locale of indexed) {
-      entries.push({ url: `${SITE_URL}/${locale}${p}`, changeFrequency: 'weekly', alternates: { languages } })
+    const languages: Record<string, string> = Object.fromEntries(INDEXED_LOCALES.map((l) => [l, `${SITE_URL}/${l}${p}`]))
+    languages['x-default'] = `${SITE_URL}/${DEFAULT_LOCALE}${p}`
+    const isListing = p === '' || p === '/blog'
+    for (const locale of INDEXED_LOCALES) {
+      entries.push({
+        url: `${SITE_URL}/${locale}${p}`,
+        changeFrequency: isListing ? 'daily' : 'monthly',
+        priority: p === '' ? 1 : p === '/get-help' ? 0.9 : 0.7,
+        ...(isListing && newestPost ? { lastModified: newestPost } : {}),
+        alternates: { languages },
+      })
     }
   }
 
-  // Posts live under their own language only.
-  for (const { slug, language } of posts) {
-    entries.push({ url: `${SITE_URL}/${language}/post/${encodeURIComponent(slug)}`, changeFrequency: 'monthly' })
+  // Posts live under their own language only (no alternates).
+  for (const { slug, language, updatedAt, publishedAt } of posts) {
+    entries.push({
+      url: `${SITE_URL}/${language}/post/${encodeURIComponent(slug)}`,
+      lastModified: updatedAt ?? publishedAt ?? undefined,
+      changeFrequency: 'yearly',
+      priority: 0.6,
+    })
   }
   const storyLocales = new Map<string, string[]>()
   for (const story of englishStories) storyLocales.set(story.slug, ['en'])

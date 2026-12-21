@@ -9,7 +9,8 @@ import { OFFICE, telHref, buildShareUrls } from '@/lib/content'
 import { getHelpChannels } from '@/lib/help-channels'
 import { MediaImage } from '@/components/MediaImage'
 import { RichText } from '@/components/RichText'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, SITE_URL } from '@/lib/seo'
+import { JsonLd, articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld'
 import { legacyPostDestination } from '@/lib/legacy-posts'
 import { ButtonLink, MarkLink } from '@/components/ui'
 import { tx } from '@/i18n/tx'
@@ -23,6 +24,35 @@ function hasInlineImage(node: unknown): boolean {
   return Array.isArray(n.children) && n.children.some(hasInlineImage)
 }
 
+// Plain text of a Lexical body (first ~400 chars) — used when the CMS excerpt is too thin to describe the post.
+function lexicalText(node: unknown, acc: string[] = []): string[] {
+  if (!node || typeof node !== 'object' || acc.join(' ').length > 400) return acc
+  const n = node as { text?: string; children?: unknown[]; root?: unknown; type?: string }
+  if (typeof n.text === 'string') acc.push(n.text)
+  if (n.root) lexicalText(n.root, acc)
+  if (Array.isArray(n.children)) for (const c of n.children) lexicalText(c, acc)
+  if (n.type === 'paragraph' || n.type === 'heading') acc.push(' ')
+  return acc
+}
+
+// Wix-imported stubs end in a dead "Read more"; it says nothing to a search snippet.
+const stripReadMore = (s: string) => s.replace(/\s*(Read more|อ่านต่อ)\s*$/i, '').trim()
+
+function postDescription(post: {
+  title?: string | null
+  meta?: { description?: string | null } | null
+  excerpt?: string | null
+  content?: unknown
+}) {
+  const own = stripReadMore(post.meta?.description || post.excerpt || '')
+  if (own.length >= 70) return own
+  const body = stripReadMore(lexicalText(post.content).join('').replace(/\s+/g, ' ').trim())
+  const best = body.length > own.length ? body : own
+  // Stub post with no real text: the title is the most honest description we have.
+  if (best.length < 40 && post.title) return post.title
+  return best || undefined
+}
+
 export async function generateMetadata(props: {
   params: Promise<{ locale: Locale; slug: string }>
 }) {
@@ -30,13 +60,24 @@ export async function generateMetadata(props: {
   const slug = decodeURIComponent(raw) // non-ASCII (Thai) slugs arrive percent-encoded
   const post = await getPost(slug, locale)
   if (!post) return {}
-  const cover = post.coverImage && typeof post.coverImage !== 'number' ? post.coverImage.url : undefined
+  const cover = post.coverImage && typeof post.coverImage !== 'number' ? post.coverImage : undefined
+  const author = post.author && typeof post.author !== 'number' ? post.author.name : undefined
+  const category = post.category && typeof post.category !== 'number' ? post.category.title : undefined
   return buildMetadata({
     locale,
     path: `/post/${slug}`,
     title: post.meta?.title || post.title,
-    description: post.meta?.description || post.excerpt || undefined,
-    image: cover ?? undefined,
+    description: postDescription(post),
+    image: cover?.url ?? undefined,
+    imageAlt: cover?.alt || post.title,
+    // A post exists in exactly one language — hreflang must not advertise a sibling that 404s.
+    locales: [post.language ?? 'en'],
+    article: {
+      publishedTime: post.publishedAt ?? undefined,
+      modifiedTime: post.updatedAt ?? undefined,
+      authors: author ? [author] : undefined,
+      section: category,
+    },
   })
 }
 
@@ -60,14 +101,43 @@ export default async function PostPage(props: {
     if (destination) permanentRedirect(destination)
     notFound()
   }
+  // en/th: a post lives only under its own language. Send the other locale to the real URL
+  // (one canonical address per article) instead of rendering an empty translation.
+  if (!previewing && !isDraftLocale(locale) && post.language && post.language !== locale) {
+    permanentRedirect(`/${post.language}/post/${encodeURIComponent(slug)}`)
+  }
   const postLang = isDraftLocale(locale) ? (post.language ?? 'en') : undefined
   const author = post.author && typeof post.author !== 'number' ? post.author : null
   const share = buildShareUrls(locale, slug)
+  const postUrl = `${SITE_URL}/${locale}/post/${encodeURIComponent(slug)}`
+  const ldCover = post.coverImage && typeof post.coverImage !== 'number' ? post.coverImage.url : null
+  const ldCategory = post.category && typeof post.category !== 'number' ? post.category.title : null
+  const blogName = tx(locale, 'ข่าวสาร', 'News')
   // Sidebar offers the Thai + Khmer lines first (highest call volume).
   const sidebarHotlines = (await getHelpChannels(locale)).filter((h) => h.code === 'TH' || h.code === 'KH')
 
   return (
     <div className="bg-paper py-10 on-light">
+      <JsonLd
+        graph={[
+          articleJsonLd({
+            url: postUrl,
+            headline: post.title,
+            description: postDescription(post),
+            image: ldCover,
+            datePublished: post.publishedAt,
+            dateModified: post.updatedAt,
+            authorName: author?.name,
+            inLanguage: post.language ?? locale,
+            section: ldCategory,
+          }),
+          breadcrumbJsonLd([
+            { name: 'LPN Foundation', path: `/${locale}` },
+            { name: blogName, path: `/${locale}/blog` },
+            { name: post.title, path: `/${locale}/post/${encodeURIComponent(slug)}` },
+          ]),
+        ]}
+      />
       {previewing && (
         <div role="status" className="container-page mb-6">
           <p className="rounded bg-black px-4 py-3 text-base text-white">

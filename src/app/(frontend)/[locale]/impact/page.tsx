@@ -20,7 +20,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: Locale
   return buildMetadata({
     locale,
     path: '/impact',
-    title: tx(locale, 'ผลการทำงานและรายงาน — LPN', 'Impact & Reports — LPN'),
+    title: tx(locale, 'ผลการทำงานและรายงาน', 'Impact & Reports'),
     description: tx(locale, 'ดูผลการทำงานที่มีช่วงเวลาและแหล่งอ้างอิง รวมถึงรายงานและงานวิจัยของ LPN', 'Explore dated results, methods, annual reports, and field research from LPN.'),
   })
 }

@@ -17,7 +17,7 @@ export async function generateMetadata(props: { params: Promise<{ locale: Locale
   return buildMetadata({
     locale,
     path: '/get-help',
-    title: tx(locale, 'ขอความช่วยเหลือ — LPN', 'Get Help — LPN'),
+    title: tx(locale, 'ขอความช่วยเหลือ', 'Get Help'),
     description: tx(locale, 'ติดต่อ LPN โดยตรง หรือเรียนรู้สิทธิของคุณในคู่มือรู้สิทธิ ติดกระเป๋า', 'Contact LPN directly or learn about your rights with the LPN Rights Guide.'),
   })
 }
