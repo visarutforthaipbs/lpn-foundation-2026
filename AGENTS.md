@@ -220,6 +220,11 @@ so local media uploads create real blob files but only local DB rows. Refresh th
   (`vercel redeploy <prod-url>`) to show; /admin saves revalidate on their own. Neon is PG17: use
   /opt/homebrew/opt/postgresql@17/bin/pg_dump (Homebrew default pg_dump 14 refuses).
 - CMS roles live on prod since 2026-11-16 (migration applied to Neon via psql + recorded in payload_migrations; Neon still carries the `dev` batch -1 marker, so `pnpm payload migrate` prompts — use the psql route). Only `admin@lpnfoundation.org` exists (role admin); editor/approver accounts wait for names from LPN.
+- SEO/AIEO shipped 2026-12-21 (cd300ee, prod lzzidu1rx): 111/111 sitemap URLs 200 with canonical + valid JSON-LD. Still open:
+  owner decision on AI *training* crawlers (allowed now); Google Search Console + Bing Webmaster (owner verifies a TXT record in
+  Cloudflare, submits /sitemap.xml); Wikidata item for LPN (LPN creates it); Core Web Vitals not measured yet (PSI quota);
+  2 English posts are Wix stubs whose "Read more" link was lost (`rights-violations-of-mig`, `raiding-abusive-workplac`) — LPN to
+  restore the article text/link or unpublish.
 - `PROJECT.md` / `current.md` are stale handoffs; this file supersedes them.
 
 ## 8. Traps (learned the hard way)
