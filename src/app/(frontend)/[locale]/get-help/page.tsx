@@ -4,7 +4,7 @@ import { BookOpen, HandCoins, Heartbeat, IdentificationCard, Phone, ShieldWarnin
 import type { Locale } from '@/i18n/routing'
 import { buildMetadata } from '@/lib/seo'
 import { MESSENGER_URL, telHref } from '@/lib/content'
-import { getHelpChannels } from '@/lib/help-channels'
+import { getHelpChannels, NATIVE_LANGUAGES } from '@/lib/help-channels'
 import { ButtonLink, Container, Section, SectionHeading } from '@/components/ui'
 import HelpIntakeForm, { type HelpChannel } from '@/components/HelpIntakeForm'
 import QuickExitButton from '@/components/QuickExitButton'
@@ -28,25 +28,18 @@ export default async function GetHelpPage(props: { params: Promise<{ locale: Loc
   const hotlines = await getHelpChannels(locale)
   const tForm = await getTranslations({ locale, namespace: 'helpForm' })
   const issues = [
-    { title: tx(locale, 'ค่าจ้างและงาน', 'Pay and work'), icon: HandCoins },
-    { title: tx(locale, 'เอกสารและการเดินทาง', 'Documents and migration'), icon: IdentificationCard },
-    { title: tx(locale, 'ความปลอดภัย', 'Safety and exploitation'), icon: ShieldWarning },
-    { title: tx(locale, 'สุขภาพ', 'Health and care'), icon: Heartbeat },
-    { title: tx(locale, 'เด็กและครอบครัว', 'Children and family'), icon: UsersThree },
+    { value: 'ค่าจ้างและงาน', title: tx(locale, 'ค่าจ้างและงาน', 'Pay and work'), icon: HandCoins },
+    { value: 'เอกสารและการเดินทาง', title: tx(locale, 'เอกสารและการเดินทาง', 'Documents and migration'), icon: IdentificationCard },
+    { value: 'ความปลอดภัย', title: tx(locale, 'ความปลอดภัย', 'Safety and exploitation'), icon: ShieldWarning },
+    { value: 'สุขภาพ', title: tx(locale, 'สุขภาพ', 'Health and care'), icon: Heartbeat },
+    { value: 'เด็กและครอบครัว', title: tx(locale, 'เด็กและครอบครัว', 'Children and family'), icon: UsersThree },
   ]
-  const nativeLanguages: Record<string, { label: string; lang: string }> = {
-    TH: { label: 'ภาษาไทย', lang: 'th' },
-    MM: { label: 'မြန်မာ', lang: 'my' },
-    KH: { label: 'ភាសាខ្មែរ', lang: 'km' },
-    LA: { label: 'ພາສາລາວ', lang: 'lo' },
-  }
-
   // Hotline channels for the form's fallback panel — same CMS-backed list as the cards above.
   const formChannels: HelpChannel[] = hotlines.map((h) => ({
     code: h.code,
     label: tx(locale, h.langTh, h.langEn),
-    native: h.code === 'TH' ? undefined : nativeLanguages[h.code]?.label,
-    nativeLang: nativeLanguages[h.code]?.lang,
+    native: NATIVE_LANGUAGES[h.code]?.lang === locale ? undefined : NATIVE_LANGUAGES[h.code]?.label,
+    nativeLang: NATIVE_LANGUAGES[h.code]?.lang,
     phone: h.phone,
     href: telHref(h.phone),
   }))
@@ -101,10 +94,10 @@ export default async function GetHelpPage(props: { params: Promise<{ locale: Loc
         aria-label={`${tx(locale, h.langTh, h.langEn)}: ${h.phone}`}
       >
         <span className="flex items-start justify-between gap-2 font-bold">
-          <span>{h.code === 'TH' ? (tx(locale, h.langTh, h.langEn)) : <>
-            <span className="block text-lg" lang={nativeLanguages[h.code]?.lang}>{nativeLanguages[h.code]?.label}</span>
-            <span className="mt-1 block text-sm font-semibold">{tx(locale, h.langTh, h.langEn)}</span>
-          </>}</span>
+          <span>
+            <span className="block text-lg" lang={NATIVE_LANGUAGES[h.code]?.lang}>{NATIVE_LANGUAGES[h.code]?.label}</span>
+            {NATIVE_LANGUAGES[h.code]?.lang !== locale && <span className="mt-1 block text-sm font-semibold">{tx(locale, h.langTh, h.langEn)}</span>}
+          </span>
           <Phone size={24} aria-hidden="true" />
         </span>
         <span className="mt-6 text-xl font-bold break-all">{h.phone}</span>
@@ -118,17 +111,14 @@ export default async function GetHelpPage(props: { params: Promise<{ locale: Loc
     <Section tone="light" id="message"><Container>
       <SectionHeading eyebrow={tForm('eyebrow')} title={tForm('heading')} lede={tForm('lede')} />
       <div className="mt-9 max-w-3xl">
-        <HelpIntakeForm locale={locale} channels={formChannels} messengerUrl={MESSENGER_URL} />
+        <HelpIntakeForm
+          locale={locale}
+          channels={formChannels}
+          messengerUrl={MESSENGER_URL}
+          topics={issues.map(({ value, title, icon: Icon }) => ({ value, title, icon: <Icon size={28} aria-hidden="true" className="shrink-0" /> }))}
+          topicsTitle={tx(locale, 'เริ่มจากเรื่องของคุณ', 'Start with your situation')}
+        />
       </div>
-    </Container></Section>
-
-    <Section tone="light"><Container>
-      <SectionHeading eyebrow={tx(locale, 'เรื่องที่ช่วยได้', 'What we can discuss')} title={tx(locale, 'เริ่มจากเรื่องของคุณ', 'Start with your situation')} />
-      <ul className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{issues.map(({ title, icon: Icon }) => <li key={title} className="flex min-h-36 flex-col justify-between border-t-4 border-current bg-paper p-4 sm:p-5">
-        <Icon size={36} weight="duotone" className="pictogram-duotone" aria-hidden="true" />
-        <span className="mt-5 text-base font-bold leading-snug">{title}</span>
-      </li>)}</ul>
-      <p className="mt-6 text-sm text-black/75">{tx(locale, 'ไม่ต้องเลือกหมวดหมู่ก่อนโทร', 'You do not need to choose a topic before calling.')}</p>
     </Container></Section>
 
     <Section tone="paper"><Container className="grid gap-9 lg:grid-cols-[auto_1fr_auto] lg:items-center">

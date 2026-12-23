@@ -1,8 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type RefObject } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode, type RefObject } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowsClockwise, ChatCircleDots, NotePencil, PaperPlaneTilt, Phone, WarningCircle } from '@phosphor-icons/react'
+import { ArrowsClockwise, ChatCircleDots, Check, NotePencil, PaperPlaneTilt, Phone, WarningCircle } from '@phosphor-icons/react'
 import { PROVINCES } from '@/lib/provinces'
 
 /**
@@ -38,6 +38,9 @@ export type HelpChannel = {
   phone: string
   href: string
 }
+
+/** Optional topic the reader can tap. `value` is Thai: it is what LPN staff read above the message. */
+export type HelpTopic = { value: string; title: string; icon: ReactNode }
 
 export type IntakeLanguage = 'th' | 'en' | 'my' | 'km'
 const LANGUAGES: { value: IntakeLanguage; label: string }[] = [
@@ -246,10 +249,14 @@ export default function HelpIntakeForm({
   locale,
   channels,
   messengerUrl,
+  topics,
+  topicsTitle,
 }: {
   locale: 'th' | 'en' | 'my' | 'km' | 'lo'
   channels: HelpChannel[]
   messengerUrl: string
+  topics: HelpTopic[]
+  topicsTitle: string
 }) {
   const t = useTranslations('helpForm')
   const id = useId()
@@ -257,6 +264,7 @@ export default function HelpIntakeForm({
   const numberLocale = locale === 'th' || locale === 'en' ? locale : 'en'
 
   const [text, setText] = useState('')
+  const [topic, setTopic] = useState<string | null>(null)
   const [language, setLanguage] = useState<IntakeLanguage>(INTAKE_DEFAULT[locale])
   const [province, setProvince] = useState('')
   const [contact, setContact] = useState('')
@@ -269,6 +277,9 @@ export default function HelpIntakeForm({
   const rootRef = useRef<HTMLDivElement>(null)
   const errorRef = useRef<HTMLDivElement>(null)
   const codeHeadingRef = useRef<HTMLHeadingElement>(null)
+  const textRef = useRef<HTMLTextAreaElement>(null)
+  const contactRef = useRef<HTMLInputElement>(null)
+  const consentRef = useRef<HTMLInputElement>(null)
 
   // Turnstile token state lives in refs: it never needs to re-render the form.
   const tokenRef = useRef<string | null>(null)
@@ -315,14 +326,33 @@ export default function HelpIntakeForm({
     if (phase === 'success') codeHeadingRef.current?.focus()
   }, [phase])
 
+  // Bring a field to the middle of the screen (clear of the sticky header) and put the cursor in it.
+  const goTo = (el: HTMLElement | null) => {
+    if (!el) return
+    el.focus({ preventScroll: true })
+    el.scrollIntoView({ block: 'center' })
+  }
+
+  // The topic travels as a first line of the message, so it counts toward the API's length limit.
+  const topicLine = topic ? `[เรื่อง: ${topic}]\n` : ''
+  const textMax = TEXT_MAX - topicLine.length
+
+  const onTopic = (value: string) => {
+    if (topic === value) return setTopic(null)
+    setTopic(value)
+    goTo(textRef.current)
+  }
+
   const validate = () => {
     const next: typeof errors = {}
     const trimmed = text.trim()
     if (trimmed.length < 1) next.text = t('errors.textRequired')
-    else if (trimmed.length > TEXT_MAX) next.text = t('errors.textTooLong', { max: TEXT_MAX })
+    else if (trimmed.length > textMax) next.text = t('errors.textTooLong', { max: textMax })
     if (contact.trim().length > CONTACT_MAX) next.contact = t('errors.contactTooLong', { max: CONTACT_MAX })
     if (!consent) next.consent = t('errors.consentRequired')
     setErrors(next)
+    // Every problem is marked; the reader is taken to the first one, which may be off-screen above the button.
+    goTo(next.text ? textRef.current : next.contact ? contactRef.current : next.consent ? consentRef.current : null)
     return Object.keys(next).length === 0
   }
 
@@ -336,10 +366,11 @@ export default function HelpIntakeForm({
       setPhase('form')
       setServerError(t('errors.turnstile'))
       resetToken()
+      requestAnimationFrame(() => goTo(errorRef.current))
       return
     }
     const result = await submitForm({
-      text: text.trim(),
+      text: topicLine + text.trim(),
       language,
       province: province.trim() || null,
       contact: contact.trim() || null,
@@ -361,13 +392,14 @@ export default function HelpIntakeForm({
     else if (result.kind === 'turnstile') setServerError(t('errors.turnstile'))
     else if (result.error === 'consent_required') setServerError(t('errors.consentRequired'))
     else setServerError(t('errors.rejected'))
-    requestAnimationFrame(() => errorRef.current?.focus())
+    requestAnimationFrame(() => goTo(errorRef.current))
   }
 
   const onDone = () => {
     // The code lives only in React state — never in storage (PRD §6.4).
     setTrackingCode(null)
     setText('')
+    setTopic(null)
     setProvince('')
     setContact('')
     setConsent(false)
@@ -466,6 +498,28 @@ export default function HelpIntakeForm({
   /* ----------------------------------------------------------- form */
   return (
     <div ref={rootRef}>
+      <h3 id={`${id}-topics`} className="t-h3">{topicsTitle} <span className="text-base font-normal text-black/75">{t('optional')}</span></h3>
+      <ul className="mt-4 mb-8 grid gap-2 sm:grid-cols-2" aria-labelledby={`${id}-topics`}>
+        {topics.map((item) => {
+          const on = topic === item.value
+          return (
+            <li key={item.value}>
+              <button
+                type="button"
+                aria-pressed={on}
+                disabled={busy}
+                onClick={() => onTopic(item.value)}
+                className={`flex min-h-14 w-full items-center gap-3 rounded-(--radius-control) border px-4 py-2 text-left text-base font-semibold ${on ? 'border-brand-yellow bg-brand-yellow text-[#000]' : 'border-black/40 bg-white text-black hover:border-black dark:border-white/40 dark:hover:border-white'}`}
+                data-testid="help-topic"
+              >
+                {item.icon}
+                <span className="flex-1">{item.title}</span>
+                {on && <Check size={22} weight="bold" aria-hidden="true" className="shrink-0" />}
+              </button>
+            </li>
+          )
+        })}
+      </ul>
       <form onSubmit={onSubmit} noValidate className="card p-5 sm:p-8" data-testid="help-form" aria-busy={busy}>
         <p className="text-base leading-relaxed text-black/80">{t('intro')}</p>
 
@@ -490,11 +544,15 @@ export default function HelpIntakeForm({
           </label>
           <p id={`${id}-text-hint`} className="mt-1 text-sm leading-relaxed text-black/70">{t('fields.text.hint')}</p>
           <textarea
+            ref={textRef}
             id={`${id}-text`}
             name="text"
             className="field-input mt-2 min-h-40 resize-y"
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => {
+              setText(e.target.value)
+              if (errors.text) setErrors((prev) => ({ ...prev, text: undefined }))
+            }}
             maxLength={TEXT_MAX + 50}
             required
             rows={6}
@@ -505,8 +563,8 @@ export default function HelpIntakeForm({
           />
           <div className="mt-1 flex flex-wrap justify-between gap-2">
             {errors.text ? <p id={`${id}-text-error`} className="field-error">{errors.text}</p> : <span />}
-            <span id={`${id}-text-count`} className={`text-sm tabular-nums ${textLen > TEXT_MAX ? 'text-critical-ink font-semibold' : 'text-black/60'}`}>
-              {textLen.toLocaleString(numberLocale)} / {TEXT_MAX.toLocaleString(numberLocale)}
+            <span id={`${id}-text-count`} className={`text-sm tabular-nums ${textLen > textMax ? 'text-critical-ink font-semibold' : 'text-black/60'}`}>
+              {textLen.toLocaleString(numberLocale)} / {textMax.toLocaleString(numberLocale)}
             </span>
           </div>
         </div>
@@ -564,12 +622,16 @@ export default function HelpIntakeForm({
           </label>
           <p id={`${id}-contact-hint`} className="mt-1 text-sm leading-relaxed text-black/70">{t('fields.contact.hint')}</p>
           <input
+            ref={contactRef}
             id={`${id}-contact`}
             name="contact"
             type="text"
             className="field-input mt-2"
             value={contact}
-            onChange={(e) => setContact(e.target.value)}
+            onChange={(e) => {
+              setContact(e.target.value)
+              if (errors.contact) setErrors((prev) => ({ ...prev, contact: undefined }))
+            }}
             maxLength={CONTACT_MAX + 20}
             autoComplete="off"
             disabled={busy}
@@ -586,12 +648,16 @@ export default function HelpIntakeForm({
           <p className="mt-2 t-label text-black/60">{t('privacy.reviewNote', { version: CONSENT_VERSION })}</p>
           <label htmlFor={`${id}-consent`} className="mt-4 flex min-h-11 cursor-pointer items-start gap-3">
             <input
+              ref={consentRef}
               id={`${id}-consent`}
               name="consent"
               type="checkbox"
               className="field-check"
               checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
+              onChange={(e) => {
+                setConsent(e.target.checked)
+                if (errors.consent) setErrors((prev) => ({ ...prev, consent: undefined }))
+              }}
               required
               disabled={busy}
               aria-invalid={errors.consent ? 'true' : undefined}

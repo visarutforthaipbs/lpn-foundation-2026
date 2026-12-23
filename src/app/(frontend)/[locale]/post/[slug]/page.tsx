@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { getPost, getAllPostSlugs } from '@/lib/api'
 import { OFFICE, telHref, buildShareUrls } from '@/lib/content'
-import { getHelpChannels } from '@/lib/help-channels'
+import { getHelpChannels, OWN_CHANNEL } from '@/lib/help-channels'
 import { MediaImage } from '@/components/MediaImage'
 import { RichText } from '@/components/RichText'
 import { buildMetadata, SITE_URL } from '@/lib/seo'
@@ -113,8 +113,10 @@ export default async function PostPage(props: {
   const ldCover = post.coverImage && typeof post.coverImage !== 'number' ? post.coverImage.url : null
   const ldCategory = post.category && typeof post.category !== 'number' ? post.category.title : null
   const blogName = tx(locale, 'ข่าวสาร', 'News')
-  // Sidebar offers the Thai + Khmer lines first (highest call volume).
-  const sidebarHotlines = (await getHelpChannels(locale)).filter((h) => h.code === 'TH' || h.code === 'KH')
+  // Sidebar: Thai + Khmer (highest call volume); Burmese/Lao readers get their own line + Thai.
+  const own = OWN_CHANNEL[locale]
+  const sidebarCodes = own && own !== 'TH' && own !== 'KH' ? [own, 'TH'] : ['TH', 'KH']
+  const sidebarHotlines = (await getHelpChannels(locale)).filter((h) => sidebarCodes.includes(h.code))
 
   return (
     <div className="bg-paper py-10 on-light">

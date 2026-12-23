@@ -15,11 +15,12 @@ export function TeamCard({ member, index = 0, sizes = '(min-width: 1024px) 30vw,
         {photo ? (
           <MediaImage media={photo} fill sizes={sizes} className="object-cover object-top" alt={member.name} />
         ) : (
-          <div className="flex h-full w-full items-end p-4 text-xs font-semibold text-black/60">LPN</div>
+          <div className="flex h-full w-full items-end p-4 text-xs font-semibold text-[#000]/75">LPN</div>
         )}
       </div>
       <div className="p-4">
-        <h3 className="t-h3">{member.name}</h3>
+        {/* Own text colour: the card is a light surface inside a dark (white-text) section on /team. */}
+        <h3 className="t-h3 text-black dark:text-white">{member.name}</h3>
         {member.role && <div className="t-label mt-1 text-black/60 dark:text-white/60">{member.role}</div>}
       </div>
     </Reveal>

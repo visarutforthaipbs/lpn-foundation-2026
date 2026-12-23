@@ -2,8 +2,9 @@ import Image from 'next/image'
 import { Phone } from '@phosphor-icons/react/ssr'
 import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
-import { getHeader, getFooter } from '@/lib/api'
-import { HOTLINES, telHref } from '@/lib/content'
+import { getHeader } from '@/lib/api'
+import { telHref } from '@/lib/content'
+import { getHelpChannels } from '@/lib/help-channels'
 import { ButtonLink } from './ui'
 import dynamic from 'next/dynamic'
 import { MobileMenu } from './MobileMenu'
@@ -15,8 +16,7 @@ const LocaleSwitcher = dynamic(() => import('./LocaleSwitcher').then((mod) => mo
 })
 
 export async function SiteHeader({ locale }: { locale: Locale }) {
-  const [header, footer] = await Promise.all([getHeader(locale), getFooter(locale)])
-  const isThai = locale === 'th'
+  const [header, channels] = await Promise.all([getHeader(locale), getHelpChannels(locale)])
 
   // Two equal journeys: a direct help path and a visible support action.
   const ALLOWED: { href: string; en: string; th: string }[] = [
@@ -38,12 +38,8 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
     label: (!isDraftLocale(locale) && header?.donateLabel) || tx(locale, 'บริจาค', 'Donate'),
   }
 
-  // Locale-appropriate hotline: CMS footer first, canonical list as fallback.
-  const cmsHotline =
-    (isThai
-      ? footer?.hotlines?.find((h) => /thai|ไทย/i.test(h.language ?? ''))
-      : undefined) ?? footer?.hotlines?.[0]
-  const primaryHotline = cmsHotline ? { phone: cmsHotline.phone } : { phone: HOTLINES[0].phone }
+  // The line that speaks the page's language (Burmese page → Burmese line).
+  const primaryHotline = channels[0]
 
   return (
     <header className="sticky top-0 z-50 glass-bar bg-black text-white">

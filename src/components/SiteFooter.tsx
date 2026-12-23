@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation'
 import type { Locale } from '@/i18n/routing'
 import { getFooter } from '@/lib/api'
 import { HOTLINES, OFFICE, SOCIALS, telHref } from '@/lib/content'
+import { NATIVE_LANGUAGES, channelCode, ownLanguageFirst } from '@/lib/help-channels'
 import { tx, txCms } from '@/i18n/tx'
 
 export async function SiteFooter({ locale }: { locale: Locale }) {
@@ -29,9 +30,14 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
       ])
 
   const linkCls = 'inline-flex min-h-11 min-w-11 items-center justify-center text-white/70 transition-colors hover:text-brand-yellow'
-  const hotlines = footer?.hotlines?.length
-    ? footer.hotlines.map((h) => ({ key: h.id ?? h.phone, label: txCms(locale, h.language ?? ''), phone: h.phone }))
-    : HOTLINES.map((h) => ({ key: h.code, label: h.langNative, phone: h.phone }))
+  // Native name first (readable to the person who needs that line), then the page's word for it.
+  const names = Object.fromEntries(HOTLINES.map((h) => [h.code, tx(locale, h.langTh, h.langEn)]))
+  const hotlines = ownLanguageFirst<{ key: string; code?: string; label: string; phone: string }>(locale, footer?.hotlines?.length
+    ? footer.hotlines.map((h) => {
+        const code = channelCode(h.language)
+        return { key: h.id ?? h.phone, code, label: code ? names[code] : txCms(locale, h.language ?? ''), phone: h.phone }
+      })
+    : HOTLINES.map((h) => ({ key: h.code, code: h.code, label: names[h.code], phone: h.phone })))
   const socials = footer?.socials?.length
     ? footer.socials.map((s) => ({ key: s.id ?? s.url, platform: s.platform, url: s.url }))
     : SOCIALS.map((s) => ({ key: s.url, platform: s.platform, url: s.url }))
@@ -47,7 +53,10 @@ export async function SiteFooter({ locale }: { locale: Locale }) {
               <li key={h.key}>
                 <a href={telHref(h.phone)} className="group flex min-h-11 items-center gap-2">
                   <Phone size={18} className="shrink-0 text-black/70" aria-hidden="true" />
-                  <span className="flex-1 text-sm text-black/65 md:flex-none">{h.label}</span>
+                  <span className="flex-1 text-sm text-black/65 md:flex-none">
+                    {h.code && <span lang={NATIVE_LANGUAGES[h.code].lang} className="font-semibold text-black">{NATIVE_LANGUAGES[h.code].label}</span>}
+                    {!h.code ? h.label : NATIVE_LANGUAGES[h.code].lang !== locale && ` · ${h.label}`}
+                  </span>
                   <span className="whitespace-nowrap border-b border-black/30 text-sm font-bold group-hover:border-black">{h.phone}</span>
                 </a>
               </li>

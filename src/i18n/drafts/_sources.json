@@ -3538,5 +3538,23 @@
   "files": [
    "src/app/(frontend)/[locale]/page.tsx"
   ]
+ },
+ "Page not found": {
+  "th": "ไม่พบหน้านี้",
+  "files": [
+   "src/app/(frontend)/[locale]/not-found.tsx"
+  ]
+ },
+ "The link may be old or mistyped. If you need help, you can call LPN now.": {
+  "th": "ลิงก์อาจเก่าหรือพิมพ์ผิด ถ้าต้องการความช่วยเหลือ โทรหา LPN ได้เลย",
+  "files": [
+   "src/app/(frontend)/[locale]/not-found.tsx"
+  ]
+ },
+ "Back to home": {
+  "th": "กลับหน้าแรก",
+  "files": [
+   "src/app/(frontend)/[locale]/not-found.tsx"
+  ]
  }
 }
