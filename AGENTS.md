@@ -225,7 +225,7 @@ so local media uploads create real blob files but only local DB rows. Refresh th
   Cloudflare, submits /sitemap.xml); Wikidata item for LPN (LPN creates it); Core Web Vitals not measured yet (PSI quota);
   2 English posts are Wix stubs whose "Read more" link was lost (`rights-violations-of-mig`, `raiding-abusive-workplac`) — LPN to
   restore the article text/link or unpublish.
-- UX audit fixes (branch `fix/ux-audit-20261221`): hotlines are ordered by page language through `src/lib/help-channels.ts`
+- UX audit fixes SHIPPED 2026-12-23 (1bad82b, prod o40mazx20; roll back to 1o8xyswvg): hotlines are ordered by page language through `src/lib/help-channels.ts`
   (header, footer, /get-help, /contact, home, post sidebar) — never pick `hotlines[0]` from the CMS directly. Post body images go
   through next/image in `RichText.tsx`; Payload's default converter ships originals (20 MB on /blog via prefetch). The help form's
   topic buttons prepend `[เรื่อง: …]` (Thai, for staff) to the message text; the intake API has no topic field.
